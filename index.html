@@ -89,6 +89,7 @@ button.x{background:transparent;color:var(--mut);min-height:40px;min-width:40px;
 .mwbody .fig>svg{cursor:crosshair}
 .mwside{border-left:1px solid var(--line);overflow:auto;padding:14px;background:var(--bg)}
 .mwside h3{margin:16px 0 6px}
+#plist1 td:nth-child(2){min-width:84px;word-break:break-word}#plist1 th,#plist1 td{padding:6px 5px}
 .status{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.5}
 @media(max-width:800px){.mwbody{grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto;overflow:auto}.mwside{border-left:0;border-top:1px solid var(--line)}.mwbar h2{font-size:16px;width:100%}}
 .dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}.dlg[hidden]{display:none}
@@ -116,6 +117,26 @@ button.x{background:transparent;color:var(--mut);min-height:40px;min-width:40px;
 @keyframes sway{0%,100%{transform:rotateY(-24deg) rotateX(4deg)}50%{transform:rotateY(24deg) rotateX(4deg)}}
 @media(prefers-reduced-motion:reduce){.logo3d img{animation:none;transform:rotateY(-12deg)}}
 @media(max-width:600px){.brand{gap:12px}.brand .logo3d{width:64px;height:64px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;transition:transform .18s,box-shadow .18s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14)}
+.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tile .ic{display:grid;place-items:center;aspect-ratio:1.35;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#eef6f0 70%,#dcefe1 100%);border-radius:14px;margin-bottom:8px;perspective:650px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.tile .i3{display:block;width:84%;transform-style:preserve-3d;animation:icsway 6s ease-in-out infinite}
+.tile:nth-child(2) .i3{animation-delay:-2s}.tile:nth-child(3) .i3{animation-delay:-4s}
+.tile .i3 svg{display:block;width:100%;height:auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform .2s ease-out;filter:drop-shadow(0 10px 10px rgba(11,26,42,.18))}
+@keyframes icsway{0%,100%{transform:rotateY(-16deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(8deg) translateY(-6px)}}
+.tile:hover .i3{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.tile .i3{animation:none;transform:rotateY(-10deg) rotateX(8deg)}}
+.tile b{font-size:20px}.tile span:last-child{font-size:15px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;background:var(--card)}.drop.over{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 10%,var(--card))}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.btnl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;margin:0}
+.vh:focus-visible+.btnl,.btnl:focus-within{outline:3px solid var(--red)}
+.lay{margin-top:12px;cursor:pointer}.lay.sel{border-color:var(--grn);box-shadow:0 0 0 2px var(--grn) inset}
+.lh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lh b{font-size:16px}.lh .x{margin-left:auto}
+#shpTbl td,#shpTbl th{font-size:14px}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#c8f1cf">
@@ -139,8 +160,10 @@ button.x{background:transparent;color:var(--mut);min-height:40px;min-width:40px;
 </div>
 </div>
 <nav id="nav">
-<a href="#local-grid" data-app="local-grid">1 · 0 ลอย → ค่าพิกัด</a>
-<a href="#latlon-utm" data-app="latlon-utm">2 · Lat/Long ↔ UTM</a>
+<a href="#home" data-app="home">หน้าหลัก</a>
+<a href="#local-grid" data-app="local-grid">0 ลอย → ค่าพิกัด</a>
+<a href="#latlon-utm" data-app="latlon-utm">Lat/Long ↔ UTM</a>
+<a href="#shp-kmz" data-app="shp-kmz">SHP → KMZ</a>
 </nav></div></header>
 
 <main class="band"><div class="wrap">
@@ -248,6 +271,141 @@ button.x{background:transparent;color:var(--mut);min-height:40px;min-width:40px;
 </div>
 </section>
 
+<!-- ===== HOME ===== -->
+<section class="app" id="app-home">
+<h2 style="font-size:26px">เลือกแอปที่ต้องการใช้งาน</h2>
+<p class="note" style="margin:-4px 0 18px">แตะที่รูปแอปเพื่อเริ่มใช้งาน</p>
+<div class="tiles">
+<a class="tile" href="#local-grid"><span class="ic"><span class="i3"><svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="aCal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient>
+<linearGradient id="aB1" x1="0" x2="1"><stop offset="0" stop-color="#ff9d5c"/><stop offset="1" stop-color="#f0702a"/></linearGradient>
+<linearGradient id="aB2" x1="0" x2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f2b705"/></linearGradient>
+<linearGradient id="aB3" x1="0" x2="1"><stop offset="0" stop-color="#7cc6ff"/><stop offset="1" stop-color="#2f97ea"/></linearGradient>
+<radialGradient id="aLens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#cfeaff" stop-opacity=".75"/><stop offset="1" stop-color="#8cc8f5" stop-opacity=".7"/></radialGradient>
+<linearGradient id="aRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58657e"/><stop offset="1" stop-color="#1f2838"/></linearGradient>
+<linearGradient id="aDoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+</defs>
+<ellipse cx="124" cy="166" rx="92" ry="9" fill="#0b1a2a" opacity=".14"/>
+<rect x="39" y="35" width="62" height="86" rx="11" fill="#2a4f9e"/>
+<rect x="33" y="29" width="62" height="86" rx="11" fill="url(#aCal)"/>
+<rect x="41" y="37" width="46" height="18" rx="4" fill="#e6f4ff"/>
+<g fill="#fff" opacity=".85"><rect x="41" y="62" width="12" height="10" rx="3"/><rect x="58" y="62" width="12" height="10" rx="3"/><rect x="75" y="62" width="12" height="10" rx="3"/><rect x="41" y="77" width="12" height="10" rx="3"/><rect x="58" y="77" width="12" height="10" rx="3"/><rect x="75" y="77" width="12" height="10" rx="3"/><rect x="41" y="92" width="12" height="10" rx="3"/><rect x="58" y="92" width="12" height="10" rx="3"/><rect x="75" y="92" width="12" height="10" rx="3"/></g>
+<rect x="87" y="23" width="112" height="136" rx="10" fill="#b9c4d2"/>
+<rect x="80" y="16" width="112" height="136" rx="10" fill="url(#aDoc)" stroke="#d3dbe5"/>
+<g fill="#c3cdd9"><rect x="94" y="28" width="56" height="6" rx="3"/><rect x="94" y="40" width="40" height="6" rx="3"/></g>
+<ellipse cx="170" cy="58" rx="17" ry="11" fill="#d79a00"/><rect x="153" y="52" width="34" height="6" fill="#d79a00"/>
+<ellipse cx="170" cy="52" rx="17" ry="11" fill="#ffd23f"/>
+<path d="M170 52 L170 41 A17 11 0 0 1 186.5 49.5 Z" fill="#ff7a3d"/>
+<g>
+<path d="M104 104 l6 -4 v38 l-6 4z" fill="#c2541a"/><path d="M86 104 l6 -4 h18 l-6 4z" fill="#ffc08f"/><rect x="86" y="104" width="18" height="38" fill="url(#aB1)"/>
+<path d="M134 86 l6 -4 v56 l-6 4z" fill="#b88600"/><path d="M116 86 l6 -4 h18 l-6 4z" fill="#ffe58a"/><rect x="116" y="86" width="18" height="56" fill="url(#aB2)"/>
+<path d="M164 70 l6 -4 v72 l-6 4z" fill="#1d6fb3"/><path d="M146 70 l6 -4 h18 l-6 4z" fill="#b5e0ff"/><rect x="146" y="70" width="18" height="72" fill="url(#aB3)"/>
+</g>
+<rect x="44" y="128" width="40" height="13" rx="6.5" transform="rotate(-45 64 134)" fill="#141b27"/>
+<rect x="42" y="125" width="40" height="13" rx="6.5" transform="rotate(-45 62 131)" fill="url(#aRing)"/>
+<circle cx="94" cy="108" r="27" fill="#0b1a2a" opacity=".12"/>
+<circle cx="92" cy="105" r="25" fill="url(#aLens)" stroke="url(#aRing)" stroke-width="9"/>
+<path d="M78 96 a17 17 0 0 1 14 -9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+</svg></span></span><b>0 ลอย → ค่าพิกัด</b><span>ปรับหมุด 0 ลอยด้วยหมุดอ้างอิง 2 หมุด ขีดรูปแปลง คำนวณเนื้อที่ ส่งออก KMZ / Notepad / Excel</span></a>
+<a class="tile" href="#latlon-utm"><span class="ic"><span class="i3"><svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="bHead" x1="0" x2="1"><stop offset="0" stop-color="#2fc07c"/><stop offset="1" stop-color="#159a5c"/></linearGradient>
+<linearGradient id="bSheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0f6"/></linearGradient>
+<linearGradient id="bPen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#d48f00"/></linearGradient>
+<linearGradient id="bMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".5" stop-color="#b3bdc8"/><stop offset="1" stop-color="#7d8996"/></linearGradient>
+<linearGradient id="bWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3bd"/><stop offset="1" stop-color="#d9a868"/></linearGradient>
+<linearGradient id="bEr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#e05a76"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="164" rx="96" ry="9" fill="#0b1a2a" opacity=".14"/>
+<g transform="matrix(1,-0.16,0.22,1,-14,26)">
+<rect x="40" y="40" width="148" height="112" rx="12" fill="#9fb0c2" transform="translate(7 8)"/>
+<rect x="40" y="40" width="148" height="112" rx="12" fill="url(#bSheet)" stroke="#cfd8e2"/>
+<path d="M52 40 h124 a12 12 0 0 1 12 12 v14 h-148 v-14 a12 12 0 0 1 12 -12z" fill="url(#bHead)"/>
+<g fill="#fff" opacity=".9"><rect x="52" y="49" width="30" height="7" rx="3.5"/><rect x="98" y="49" width="22" height="7" rx="3.5"/><rect x="138" y="49" width="30" height="7" rx="3.5"/></g>
+<rect x="40" y="66" width="34" height="86" fill="#e2f6ea"/>
+<g stroke="#c9d4df" stroke-width="2"><path d="M74 66 v86 M112 66 v86 M150 66 v86 M40 88 h148 M40 110 h148 M40 132 h148"/></g>
+<g fill="#9aa9b9"><rect x="82" y="74" width="20" height="5" rx="2.5"/><rect x="120" y="74" width="22" height="5" rx="2.5"/><rect x="158" y="74" width="18" height="5" rx="2.5"/><rect x="82" y="96" width="24" height="5" rx="2.5"/><rect x="120" y="96" width="16" height="5" rx="2.5"/><rect x="158" y="96" width="22" height="5" rx="2.5"/><rect x="82" y="118" width="16" height="5" rx="2.5"/><rect x="120" y="118" width="24" height="5" rx="2.5"/></g>
+<rect x="152" y="113" width="34" height="18" rx="3" fill="none" stroke="#159a5c" stroke-width="3"/>
+</g>
+<g transform="translate(150 118) rotate(-52)">
+<ellipse cx="62" cy="13" rx="70" ry="8" fill="#0b1a2a" opacity=".12" transform="translate(4 12)"/>
+<path d="M0 9 L22 0 V18 Z" fill="url(#bWood)"/>
+<path d="M0 9 L8 5.8 V12.2 Z" fill="#2b2f36"/>
+<rect x="22" y="0" width="86" height="18" fill="url(#bPen)"/>
+<path d="M22 6 h86 M22 12 h86" stroke="#c98400" stroke-width="1" opacity=".5"/>
+<rect x="108" y="-1" width="14" height="20" rx="2" fill="url(#bMetal)"/>
+<rect x="122" y="0" width="16" height="18" rx="6" fill="url(#bEr)"/>
+</g>
+</svg></span></span><b>Lat/Long ↔ UTM</b><span>แปลงพิกัดภูมิศาสตร์กับ UTM ทั้ง WGS84 และ Indian 1975 โซน 47 / 48</span></a>
+<a class="tile" href="#shp-kmz"><span class="ic"><span class="i3"><svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="cBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3569dd"/></linearGradient>
+<linearGradient id="cClip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f9"/><stop offset=".55" stop-color="#b7c2ce"/><stop offset="1" stop-color="#7f8b99"/></linearGradient>
+<linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
+<linearGradient id="cPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a63"/><stop offset="1" stop-color="#d92d20"/></linearGradient>
+<linearGradient id="cPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+</defs>
+<ellipse cx="122" cy="168" rx="80" ry="8" fill="#0b1a2a" opacity=".14"/>
+<rect x="65" y="27" width="116" height="138" rx="15" fill="#1f4ca3"/>
+<rect x="58" y="20" width="116" height="138" rx="15" fill="url(#cBoard)"/>
+<rect x="60" y="22" width="112" height="6" rx="3" fill="#fff" opacity=".35"/>
+<rect x="71" y="40" width="92" height="108" rx="6" fill="#163b80" opacity=".25" transform="translate(3 4)"/>
+<path d="M71 40 h92 v86 l-22 22 h-70 z" fill="url(#cPaper)"/>
+<path d="M163 126 l-22 22 v-16 a6 6 0 0 1 6 -6z" fill="#cdd6e0"/>
+<rect x="80" y="52" width="42" height="32" rx="3" fill="url(#cSky)" stroke="#3569dd" stroke-width="2.5"/>
+<circle cx="112" cy="61" r="4" fill="#ffc929"/>
+<path d="M81 83 l12 -14 9 9 7 -6 12 11z" fill="#3fae6a"/>
+<g fill="#9fb0c2"><rect x="129" y="54" width="26" height="5" rx="2.5"/><rect x="129" y="65" width="22" height="5" rx="2.5"/><rect x="129" y="76" width="26" height="5" rx="2.5"/><rect x="80" y="96" width="72" height="5" rx="2.5"/><rect x="80" y="108" width="66" height="5" rx="2.5"/><rect x="80" y="120" width="50" height="5" rx="2.5"/></g>
+<rect x="96" y="12" width="44" height="22" rx="8" fill="#5d6876" transform="translate(2 3)"/>
+<rect x="96" y="12" width="44" height="22" rx="8" fill="url(#cClip)" stroke="#6f7b89"/>
+<circle cx="118" cy="11" r="8" fill="none" stroke="url(#cClip)" stroke-width="5"/>
+<ellipse cx="186" cy="160" rx="13" ry="4" fill="#0b1a2a" opacity=".22"/>
+<path d="M186 158 c-4 -9 -18 -22 -18 -36 a18 18 0 0 1 36 0 c0 14 -14 27 -18 36z" fill="url(#cPin)"/>
+<circle cx="186" cy="122" r="7" fill="#fff"/>
+<path d="M176 112 a14 14 0 0 1 9 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</svg></span></span><b>แปลงไฟล์ SHP → KMZ</b><span>แปลง Shapefile เป็น KMZ เปิดใน Google Earth พร้อมตารางข้อมูลภาษาไทย</span></a>
+</div>
+</section>
+
+<!-- ===== APP 3 : SHP → KMZ ===== -->
+<section class="app" id="app-shp-kmz">
+<h2>แปลงไฟล์ SHP → KMZ</h2>
+<div class="grid">
+<div>
+<div class="drop" id="shpDrop">
+<b>ลากไฟล์มาวางที่นี่</b>
+<p class="note" style="margin:4px 0 10px">เลือก .shp + .dbf + .prj (+ .shx .cpg) พร้อมกัน หรือไฟล์ .zip ที่มี Shapefile อยู่ข้างใน · หลายชั้นข้อมูลพร้อมกันได้</p>
+<input type="file" id="shpIn" multiple accept=".shp,.dbf,.prj,.shx,.cpg,.zip" class="vh">
+<label class="btnl" for="shpIn">เลือกไฟล์</label>
+</div>
+<p class="note" id="shpMsg" style="margin:8px 0 0"></p>
+<div id="shpLayers"></div>
+<div class="card" id="shpOpts" hidden style="margin-top:14px">
+<div class="row">
+<div><label for="shpLine">สีเส้น</label><input type="color" id="shpLine" value="#ff3b30" style="padding:2px"></div>
+<div><label for="shpFill">สีพื้น</label><input type="color" id="shpFill" value="#ffc929" style="padding:2px"></div>
+<div><label for="shpOp">ความทึบพื้น</label><input type="range" id="shpOp" min="0" max="100" value="35" style="padding:0"></div>
+<div><label for="shpW">ความหนาเส้น</label><select id="shpW"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+<div><label for="shpName">ชื่อไฟล์ที่ส่งออก</label><input id="shpName" value="shp_to_kmz"></div>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" id="shpGo">ส่งออก KMZ</button><button type="button" class="ghost" id="shpClear">ล้างไฟล์</button></div>
+</div>
+</div>
+<div>
+<div class="fig" id="shpFig" style="min-height:380px"><svg id="shpSvg" role="img" aria-label="ภาพตัวอย่าง Shapefile"></svg></div>
+<p class="note" id="shpInfo" style="margin:6px 0 0">ภาพตัวอย่างแสดงในพิกัด WGS84 หลังแปลงแล้ว</p>
+</div>
+</div>
+<h3 id="shpTblH" hidden>ตารางข้อมูล (แสดง 50 แถวแรก)</h3>
+<div class="card scroll" id="shpTblBox" hidden><table id="shpTbl"></table></div>
+<details><summary>รองรับอะไรบ้าง</summary>
+<p class="note">ชนิดข้อมูล: จุด, หลายจุด, เส้น, รูปแปลง (รวมรูโหว่และหลายส่วน) และแบบมีค่า Z/M · ระบบพิกัด: อ่านจากไฟล์ .prj อัตโนมัติ (WGS84 ภูมิศาสตร์, UTM WGS84 / Indian 1975 โซน 47–48) หรือเลือกเองถ้าไม่มี .prj · ภาษาไทยในตาราง .dbf: อ่านจาก .cpg หรือเดาอัตโนมัติระหว่าง UTF-8 กับ TIS-620 (เปลี่ยนเองได้) · Indian 1975 ใช้ค่าพารามิเตอร์ที่เลือกในแอป Lat/Long · ไฟล์ทั้งหมดประมวลผลในเครื่อง ไม่ถูกอัปโหลด</p>
+</details>
+</section>
+
 </div></main>
 
 <!-- ===== MAP WINDOW ===== -->
@@ -313,11 +471,11 @@ function dms(v,pos,neg){const s=v<0?neg:pos;v=Math.abs(v);let d=Math.floor(v),m=
 function angDMS(r){const deg=r/D,sg=deg<0?'−':'';const v=Math.abs(deg);let d=Math.floor(v),m=Math.floor((v-d)*60),s=((v-d)*60-m)*60;return sg+d+'°'+String(m).padStart(2,'0')+'′'+s.toFixed(2).padStart(5,'0')+'″'}
 
 /* ---------- routing ---------- */
-const apps=['local-grid','latlon-utm'];
-function route(){const h=location.hash.slice(1);const a=apps.includes(h)?h:store.get('app','local-grid');store.set('app',a);
+const apps=['home','local-grid','latlon-utm','shp-kmz'];
+function route(){const h=location.hash.slice(1);const a=apps.includes(h)?h:'home';
  for(const x of apps)$('app-'+x).classList.toggle('on',x===a);
  for(const n of document.querySelectorAll('#nav a'))n.toggleAttribute('aria-current',n.dataset.app===a);
- if(a==='local-grid')draw1()}
+ if(a==='local-grid')draw1();if(a==='shp-kmz'&&typeof shpDraw==='function')shpDraw();scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 
@@ -340,6 +498,11 @@ $('bgclose').addEventListener('click',()=>$('bgpop').hidden=true);
 document.addEventListener('click',e=>{if(!$('bgpop').hidden&&!e.target.closest('.bgsel'))$('bgpop').hidden=true});
 $('bgcol').value=store.get('bgcol','#eef6ee');applyBg(store.get('bgmode','light'),store.get('bgcol','#eef6ee'));
 
+
+/* 3D tilt on home tiles */
+for(const t of document.querySelectorAll('.tile')){const s=t.querySelector('.i3 svg');
+ t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.setProperty('--ry',(x*36)+'deg');s.style.setProperty('--rx',(-y*28)+'deg');s.style.setProperty('--sc',1.06)});
+ t.addEventListener('pointerleave',()=>{s.style.setProperty('--ry','0deg');s.style.setProperty('--rx','0deg');s.style.setProperty('--sc',1)})}
 /* ================= APP 1 : 0 ลอย → พิกัด ================= */
 // ข้อมูลงานไม่ถูกเก็บไว้ — เปิดใหม่ทุกครั้งจะว่าง (ล้างข้อมูลเก่าที่เคยบันทึก)
 try{for(const k of Object.keys(localStorage))if(/^svy_1_/.test(k)&&!/^svy_1_(zone|dat|lbl|bmsrc1)$/.test(k))localStorage.removeItem(k)}catch(e){}
@@ -741,6 +904,140 @@ function calc2(){
 }
 $('copy2').addEventListener('click',()=>copy('Point,Lat_WGS84,Long_WGS84,Zone,E_WGS84,N_WGS84,Lat_I75,Long_I75,E_I75,N_I75\n'+rows2.map(r=>[r.name,r.lat.toFixed(9),r.lon.toFixed(9),r.uw.zone,f3(r.uw.E),f3(r.uw.N),r.ilat.toFixed(9),r.ilon.toFixed(9),f3(r.ui.E),f3(r.ui.N)].join(',')).join('\n')));
 $('clr2').addEventListener('click',()=>{$('in2').value='';store.set('2_in2','');calc2()});
+
+
+/* ================= APP 3 : SHP → KMZ ================= */
+const SHP={layers:[],sel:0};
+const CRSOPT=[['geoW','Lat/Long WGS84 (EPSG:4326)'],['utmW47','UTM 47N WGS84 (EPSG:32647)'],['utmW48','UTM 48N WGS84 (EPSG:32648)'],['utmI47','UTM 47N Indian 1975 (EPSG:24047)'],['utmI48','UTM 48N Indian 1975 (EPSG:24048)'],['geoI','Lat/Long Indian 1975 (EPSG:4240)']];
+async function inflateRaw(u8){const ds=new DecompressionStream('deflate-raw');return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer())}
+async function deflateRaw(u8){const cs=new CompressionStream('deflate-raw');return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer())}
+async function unzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf),out=[];let e=-1;
+ for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('ไฟล์ zip เสียหาย');
+ let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true);
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+  const fl=dv.getUint16(p+8,true),m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const nb=u.subarray(p+46,p+46+nl);let name;try{name=new TextDecoder(fl&0x800?'utf-8':'utf-8',{fatal:!(fl&0x800)}).decode(nb)}catch(_){name=new TextDecoder('windows-874').decode(nb)}
+  p+=46+nl+xl+cl;if(/\/$/.test(name)||/__MACOSX/.test(name))continue;
+  const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(ds,ds+cs);
+  let data;if(m===0)data=raw.slice();else if(m===8)data=await inflateRaw(raw);else continue;
+  out.push({name:name.split('/').pop(),data})}
+ return out}
+function parseShp(buf){const dv=new DataView(buf);if(dv.getInt32(0,false)!==9994)throw new Error('ไม่ใช่ไฟล์ .shp');
+ const type=dv.getInt32(32,true),G=[];let p=100;
+ while(p+8<=buf.byteLength){const len=dv.getInt32(p+4,false)*2;const c=p+8;p=c+len;if(c+4>buf.byteLength)break;
+  const t=dv.getInt32(c,true);if(t===0){G.push(null);continue}
+  const pt=o=>[dv.getFloat64(o,true),dv.getFloat64(o+8,true)];
+  if(t===1||t===11||t===21){G.push({k:'point',parts:[[pt(c+4)]]});continue}
+  if(t===8||t===18||t===28){const np=dv.getInt32(c+36,true),a=[];for(let i=0;i<np;i++)a.push(pt(c+40+i*16));G.push({k:'mpoint',parts:[a]});continue}
+  if([3,13,23,5,15,25].includes(t)){const nparts=dv.getInt32(c+36,true),np=dv.getInt32(c+40,true),pi=[];for(let i=0;i<nparts;i++)pi.push(dv.getInt32(c+44+i*4,true));
+   const base=c+44+nparts*4,parts=[];for(let i=0;i<nparts;i++){const s=pi[i],e=i+1<nparts?pi[i+1]:np,r=[];for(let j=s;j<e;j++)r.push(pt(base+j*16));parts.push(r)}
+   G.push({k:[5,15,25].includes(t)?'poly':'line',parts});continue}
+  G.push(null)}
+ return{type,G}}
+function guessEnc(u8){try{new TextDecoder('utf-8',{fatal:true}).decode(u8);return'utf-8'}catch(_){return'windows-874'}}
+function parseDbf(buf,enc){const dv=new DataView(buf),u=new Uint8Array(buf),n=dv.getUint32(4,true),hl=dv.getUint16(8,true),rl=dv.getUint16(10,true);
+ const F=[];for(let o=32;o+32<=hl&&u[o]!==0x0d;o+=32){let e=o;while(e<o+11&&u[e])e++;F.push({name:new TextDecoder(enc).decode(u.subarray(o,e)).trim(),t:String.fromCharCode(u[o+11]),len:u[o+16]})}
+ const td=new TextDecoder(enc),R=[];
+ for(let i=0;i<n;i++){const s=hl+i*rl;if(s+rl>u.length)break;const rec={};let o=s+1;
+  for(const f of F){let v=td.decode(u.subarray(o,o+f.len)).replace(/\u0000/g,'').trim();o+=f.len;
+   if((f.t==='N'||f.t==='F')&&v!==''&&Number.isFinite(+v))v=+v;rec[f.name]=v}
+  R.push(rec)}
+ return{F,R}}
+function crsFromPrj(t){if(!t)return null;const s=t.replace(/\s+/g,' ');const I=/indian|everest/i.test(s)?'I':'W';
+ if(/PROJCS/i.test(s)){if(!/transverse_mercator|utm/i.test(s))return'unsupported';
+  let z=(s.match(/zone[_ ]?(\d{2})\s*N/i)||[])[1];if(!z){const cm=+(s.match(/central_meridian"?\s*,\s*(-?[\d.]+)/i)||[])[1];if(Number.isFinite(cm))z=Math.round((cm+183)/6)}
+  z=+z;return(z===47||z===48)?'utm'+I+z:'unsupported'}
+ if(/GEOGCS/i.test(s))return'geo'+I;return null}
+function toWGS(crs){const p=parP();
+ if(crs==='geoW')return(x,y)=>[y,x];
+ if(crs==='geoI')return(x,y)=>I2W(y,x,p);
+ const z=+crs.slice(4),I=crs[3]==='I';
+ return I?(x,y)=>{const g=fromUTM(x,y,z,ELL.I);return I2W(g[0],g[1],p)}:(x,y)=>fromUTM(x,y,z,ELL.W)}
+async function shpLoad(files){
+ const all=[];for(const f of files){if(/\.zip$/i.test(f.name)){try{for(const z of await unzip(await f.arrayBuffer()))all.push({name:z.name,buf:z.data.buffer.slice(z.data.byteOffset,z.data.byteOffset+z.data.byteLength)})}catch(e){$('shpMsg').innerHTML='<span class="warn">'+esc(f.name)+': '+esc(e.message)+'</span>'}}
+  else all.push({name:f.name,buf:await f.arrayBuffer()})}
+ const grp={};for(const f of all){const m=f.name.match(/^(.*)\.(shp|dbf|prj|shx|cpg)$/i);if(!m)continue;(grp[m[1]]=grp[m[1]]||{})[m[2].toLowerCase()]=f.buf}
+ const msg=[];let added=0;
+ for(const [nm,g] of Object.entries(grp)){if(!g.shp){msg.push(nm+': ไม่มีไฟล์ .shp');continue}
+  try{const S=parseShp(g.shp);const prj=g.prj?new TextDecoder().decode(g.prj):'';const cpg=g.cpg?new TextDecoder().decode(g.cpg).trim().toLowerCase():'';
+   let enc=/874|tis|thai/.test(cpg)?'windows-874':/utf/.test(cpg)?'utf-8':(g.dbf?guessEnc(new Uint8Array(g.dbf).subarray(0,Math.min(g.dbf.byteLength,200000))):'utf-8');
+   let crs=crsFromPrj(prj),note='';
+   if(!crs||crs==='unsupported'){const xs=S.G.filter(Boolean).flatMap(q=>q.parts[0].slice(0,1)).slice(0,50);const geo=xs.every(([x,y])=>Math.abs(x)<=180&&Math.abs(y)<=90);
+    note=crs==='unsupported'?'ระบบพิกัดใน .prj ยังไม่รองรับ — โปรดเลือกเอง':'ไม่มีไฟล์ .prj — โปรดตรวจระบบพิกัด';crs=geo?'geoW':'utmW47'}
+   const L={name:nm,S,dbf:g.dbf||null,enc,crs,note,label:''};shpAttrs(L);SHP.layers.push(L);added++}
+  catch(e){msg.push(nm+': '+e.message)}}
+ $('shpMsg').innerHTML=(added?'<span class="ok">เพิ่ม '+added+' ชั้นข้อมูล</span>':'')+(msg.length?' <span class="warn">'+esc(msg.join(' · '))+'</span>':'');
+ shpRender()}
+function shpAttrs(L){if(L.dbf){const d=parseDbf(L.dbf,L.enc);L.F=d.F;L.R=d.R}else{L.F=[];L.R=[]}
+ if(!L.label||!L.F.some(f=>f.name===L.label)){const pref=L.F.find(f=>/name|ชื่อ|parcel|แปลง|id/i.test(f.name));L.label=pref?pref.name:(L.F[0]?L.F[0].name:'')}}
+const KIND={point:'จุด',mpoint:'หลายจุด',line:'เส้น',poly:'รูปแปลง'};
+function shpRender(){const box=$('shpLayers');const has=SHP.layers.length;$('shpOpts').hidden=!has;
+ box.innerHTML=SHP.layers.map((L,i)=>{const k=L.S.G.find(Boolean);
+  return '<div class="card lay'+(i===SHP.sel?' sel':'')+'" data-i="'+i+'"><div class="lh"><b>'+esc(L.name)+'</b><span class="note">'+(k?KIND[k.k]:'ว่าง')+' · '+L.S.G.filter(Boolean).length+' รายการ · '+L.F.length+' คอลัมน์</span><button type="button" class="x" data-rm="'+i+'" aria-label="ลบชั้นข้อมูล">✕</button></div>'+
+  (L.note?'<p class="warn" style="margin:4px 0">'+esc(L.note)+'</p>':'')+
+  '<div class="row"><div><label>ระบบพิกัดของไฟล์</label><select data-k="crs">'+CRSOPT.map(([v,t])=>'<option value="'+v+'"'+(v===L.crs?' selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
+  '<div><label>ชื่อที่แสดงใน Google Earth</label><select data-k="label"><option value="">(ลำดับที่)</option>'+L.F.map(f=>'<option'+(f.name===L.label?' selected':'')+'>'+esc(f.name)+'</option>').join('')+'</select></div>'+
+  '<div><label>ภาษาในตาราง</label><select data-k="enc"><option value="windows-874"'+(L.enc==='windows-874'?' selected':'')+'>ไทย TIS-620</option><option value="utf-8"'+(L.enc==='utf-8'?' selected':'')+'>UTF-8</option></select></div></div></div>'}).join('');
+ shpDraw();shpTable()}
+$('shpLayers').addEventListener('change',e=>{const c=e.target.closest('.lay'),k=e.target.dataset.k;if(!c||!k)return;const L=SHP.layers[+c.dataset.i];L[k]=e.target.value;if(k==='crs')L.note='';if(k==='enc')shpAttrs(L);shpRender()});
+$('shpLayers').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){SHP.layers.splice(+r.dataset.rm,1);SHP.sel=0;shpRender();return}
+ const c=e.target.closest('.lay');if(c&&!e.target.closest('select')&&+c.dataset.i!==SHP.sel){SHP.sel=+c.dataset.i;shpRender()}});
+function shpTable(){const L=SHP.layers[SHP.sel];const show=!!(L&&L.F.length);$('shpTblH').hidden=$('shpTblBox').hidden=!show;if(!show){$('shpTbl').innerHTML='';return}
+ $('shpTblH').textContent='ตารางข้อมูล '+L.name+' ('+L.R.length+' แถว'+(L.R.length>50?' · แสดง 50 แถวแรก':'')+')';
+ $('shpTbl').innerHTML='<thead><tr><th>#</th>'+L.F.map(f=>'<th style="text-align:left">'+esc(f.name)+'</th>').join('')+'</tr></thead><tbody>'+L.R.slice(0,50).map((r,i)=>'<tr><td>'+(i+1)+'</td>'+L.F.map(f=>'<td style="text-align:left">'+esc(r[f.name])+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function shpDraw(){const s=$('shpSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ if(!SHP.layers.length){s.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="currentColor" font-size="15" opacity=".6">ยังไม่มีไฟล์</text>';$('shpInfo').textContent='ภาพตัวอย่างแสดงในพิกัด WGS84 หลังแปลงแล้ว';return}
+ const geo=[];let bad=0;
+ for(const L of SHP.layers){const f=toWGS(L.crs);for(const g of L.S.G){if(!g)continue;const parts=g.parts.map(r=>{const st=Math.max(1,Math.floor(r.length/400));const o=[];for(let i=0;i<r.length;i+=st)o.push(f(r[i][0],r[i][1]));if(g.k==='poly'||g.k==='line')o.push(f(r[r.length-1][0],r[r.length-1][1]));return o});
+  if(parts.some(r=>r.some(q=>!Number.isFinite(q[0])||Math.abs(q[0])>90))){bad++;continue}geo.push({k:g.k,parts})}}
+ if(!geo.length){s.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="#e5482b" font-size="15">แปลงพิกัดไม่ได้ — ตรวจระบบพิกัดของไฟล์</text>';return}
+ let a=[90,180,-90,-180];for(const g of geo)for(const r of g.parts)for(const [la,lo] of r){a[0]=Math.min(a[0],la);a[1]=Math.min(a[1],lo);a[2]=Math.max(a[2],la);a[3]=Math.max(a[3],lo)}
+ const cl=Math.cos((a[0]+a[2])/2*D),sw=Math.max((a[3]-a[1])*cl,1e-9),sh=Math.max(a[2]-a[0],1e-9),pad=24,k=Math.min((W-2*pad)/sw,(H-2*pad)/sh);
+ const X=lo=>W/2+((lo-(a[1]+a[3])/2)*cl)*k,Y=la=>H/2-(la-(a[0]+a[2])/2)*k;
+ const lc=$('shpLine').value,fc=$('shpFill').value,op=$('shpOp').value/100,lw=$('shpW').value;let o='';
+ for(const g of geo){if(g.k==='poly')o+='<path d="'+g.parts.map(r=>'M'+r.map(q=>X(q[1]).toFixed(1)+' '+Y(q[0]).toFixed(1)).join('L')+'Z').join('')+'" fill="'+fc+'" fill-opacity="'+op+'" fill-rule="evenodd" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  else if(g.k==='line')o+='<path d="'+g.parts.map(r=>'M'+r.map(q=>X(q[1]).toFixed(1)+' '+Y(q[0]).toFixed(1)).join('L')).join('')+'" fill="none" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  else for(const r of g.parts)for(const q of r)o+='<circle cx="'+X(q[1]).toFixed(1)+'" cy="'+Y(q[0]).toFixed(1)+'" r="4" fill="'+lc+'" stroke="#fff" stroke-width="1"/>'}
+ s.innerHTML=o;$('shpInfo').textContent='ขอบเขต WGS84: Lat '+a[0].toFixed(5)+' – '+a[2].toFixed(5)+' · Long '+a[1].toFixed(5)+' – '+a[3].toFixed(5)+(bad?' · แปลงไม่ได้ '+bad+' รายการ':'')}
+const roShp=new ResizeObserver(()=>shpDraw());roShp.observe($('shpSvg'));
+for(const k of ['shpLine','shpFill','shpOp','shpW'])$(k).addEventListener('input',shpDraw);
+$('shpIn').addEventListener('change',e=>{shpLoad([...e.target.files]);e.target.value=''});
+{const d=$('shpDrop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('over')}));
+ d.addEventListener('drop',e=>{if(e.dataTransfer.files.length)shpLoad([...e.dataTransfer.files])})}
+$('shpClear').addEventListener('click',()=>{SHP.layers=[];SHP.sel=0;$('shpMsg').textContent='';shpRender()});
+const kcol=(hex,a)=>{const [r,g,b]=hexRGB(hex);return[Math.round(a*255),b,g,r].map(v=>v.toString(16).padStart(2,'0')).join('')};
+const sarea=r=>{let s=0;for(let i=0,n=r.length;i<n;i++){const p=r[i],q=r[(i+1)%n];s+=p[0]*q[1]-q[0]*p[1]}return s/2};
+$('shpGo').addEventListener('click',async()=>{if(!SHP.layers.length)return;const btn=$('shpGo');btn.disabled=true;btn.textContent='กำลังสร้างไฟล์…';
+ try{const lc=kcol($('shpLine').value,1),fc=kcol($('shpFill').value,$('shpOp').value/100),lw=$('shpW').value;const fn=($('shpName').value.trim()||'shp_to_kmz').replace(/[\\/:*?"<>|]/g,'_');
+  const parts=['<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+xe(fn)+'</name>',
+   '<Style id="s"><IconStyle><color>'+lc+'</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LineStyle><color>'+lc+'</color><width>'+lw+'</width></LineStyle><PolyStyle><color>'+fc+'</color></PolyStyle></Style>'];
+  let cnt=0,skip=0;
+  for(const L of SHP.layers){const f=toWGS(L.crs);parts.push('<Folder><name>'+xe(L.name)+'</name>');
+   const C=r=>r.map(([x,y])=>{const g=f(x,y);return g[1].toFixed(8)+','+g[0].toFixed(8)}).join(' ');
+   L.S.G.forEach((g,i)=>{if(!g){skip++;return}const rec=L.R[i]||{};let geom='';
+    if(g.k==='point')geom='<Point><coordinates>'+C(g.parts[0])+'</coordinates></Point>';
+    else if(g.k==='mpoint')geom='<MultiGeometry>'+g.parts[0].map(q=>'<Point><coordinates>'+C([q])+'</coordinates></Point>').join('')+'</MultiGeometry>';
+    else if(g.k==='line'){const ls=g.parts.map(r=>'<LineString><tessellate>1</tessellate><coordinates>'+C(r)+'</coordinates></LineString>');geom=ls.length>1?'<MultiGeometry>'+ls.join('')+'</MultiGeometry>':ls[0]}
+    else{const polys=[];for(const r of g.parts){if(r.length<4)continue;if(sarea(r)<0||!polys.length)polys.push({o:r,h:[]});else polys[polys.length-1].h.push(r)}
+     const ps=polys.map(P=>'<Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>'+C(P.o)+'</coordinates></LinearRing></outerBoundaryIs>'+P.h.map(h=>'<innerBoundaryIs><LinearRing><coordinates>'+C(h)+'</coordinates></LinearRing></innerBoundaryIs>').join('')+'</Polygon>');
+     geom=ps.length>1?'<MultiGeometry>'+ps.join('')+'</MultiGeometry>':(ps[0]||'')}
+    if(!geom){skip++;return}
+    const nm=L.label&&rec[L.label]!==undefined&&rec[L.label]!==''?rec[L.label]:(i+1);
+    parts.push('<Placemark><name>'+xe(nm)+'</name><styleUrl>#s</styleUrl>'+(L.F.length?'<ExtendedData>'+L.F.map(fd=>'<Data name="'+xe(fd.name)+'"><value>'+xe(rec[fd.name]??'')+'</value></Data>').join('')+'</ExtendedData>':'')+geom+'</Placemark>');cnt++});
+   parts.push('</Folder>')}
+  parts.push('</Document></kml>');
+  const kml=new TextEncoder().encode(parts.join(''));
+  let blob;if(typeof CompressionStream==='function'){const d=await deflateRaw(kml);blob=zipOne('doc.kml',kml,d)}else blob=makeZip([{name:'doc.kml',data:kml}],'application/vnd.google-earth.kmz');
+  await saveFile(fn+'.kmz',blob);$('shpMsg').innerHTML='<span class="ok">ส่งออก '+cnt+' รายการ'+(skip?' (ข้าม '+skip+' รายการที่ว่าง)':'')+'</span>'}
+ catch(e){$('shpMsg').innerHTML='<span class="warn">สร้างไฟล์ไม่สำเร็จ: '+esc(e.message)+'</span>'}
+ btn.disabled=false;btn.textContent='ส่งออก KMZ'});
+function zipOne(name,raw,comp){const nm=new TextEncoder().encode(name),crc=crc32(raw);
+ const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(8,8,true);l.setUint16(12,0x21,true);l.setUint32(14,crc,true);l.setUint32(18,comp.length,true);l.setUint32(22,raw.length,true);l.setUint16(26,nm.length,true);
+ const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,8,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,comp.length,true);c.setUint32(24,raw.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,0,true);
+ const off=30+nm.length+comp.length,e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,1,true);e.setUint16(10,1,true);e.setUint32(12,46+nm.length,true);e.setUint32(16,off,true);
+ return new Blob([new Uint8Array(l.buffer),nm,comp,new Uint8Array(c.buffer),nm,new Uint8Array(e.buffer)],{type:'application/vnd.google-earth.kmz'})}
+shpRender();
 
 window.__svy={makeZip,toUTM,fromUTM,I2W,W2I,ELL,PAR,solve1,apply1,ll2g,g2ll,t2ll};
 calc1();calc2();mapAff();route();
