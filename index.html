@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ชุดเครื่องมืองานสำรวจ</title>
+<title>SURVEY TH PLUS+</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -12,17 +12,17 @@
    PICTURE: แผนผังหมุดสดที่หมุน/ย้ายตามค่าที่คำนวณ, การ์ดผลพิกัดตัวใหญ่
    COLOUR and TYPE: เหลืองขาตั้งกล้อง #ffc929, หมึกดำ, แดงหมุด #e5482b; IBM Plex Sans Thai + ตัวเลขแบบตาราง
    LAYOUT: แถบเหลืองเต็มกว้างพร้อมแท็บแอปย่อย, ฟอร์มซ้าย ผลขวา, ตารางผลเต็มกว้าง */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15140f);--ink:light-dark(#17160f,#f2efe4);--mut:light-dark(#5d5a4f,#b2ad9c);--line:light-dark(#e3dfd2,#36342b);--card:light-dark(#faf8f1,#1f1d16);--yel:#ffc929;--yelink:#17160f;--red:#e5482b;--grn:light-dark(#1d7a46,#5fd08f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15140f);--ink:light-dark(#17160f,#f2efe4);--mut:light-dark(#5d5a4f,#b2ad9c);--line:light-dark(#e3dfd2,#36342b);--card:light-dark(#faf8f1,#1f1d16);--yel:#ffc929;--hdr:#c8f1cf;--yelink:#17160f;--red:#e5482b;--grn:light-dark(#1d7a46,#5fd08f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
 .num,td,input.n{font-variant-numeric:tabular-nums}
 .band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
-.top{background:var(--yel);color:var(--yelink);padding-bottom:0}
+.top{background:var(--hdr);color:#13321b;padding-bottom:0}
 .top h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
 .top p{margin:0 0 18px;max-width:62ch}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--yelink);text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px}
+nav a{color:#13321b;text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 nav a:not([aria-current]):hover{background:rgba(0,0,0,.08)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -68,16 +68,76 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:32px}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){table{font-size:13px}}
+.menubar{position:sticky;top:0;z-index:5;display:flex;gap:4px;flex-wrap:wrap;background:var(--ink);padding:6px;border-radius:12px;margin-bottom:22px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.menubar button{background:transparent;color:var(--bg);min-height:42px;padding:8px 14px;font-weight:500}
+.menubar button:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.menubar .hi{background:var(--yel);color:var(--yelink)}.menubar .hi:hover{background:#ffd75a}
+.menubar .sp{margin-left:auto;opacity:.85}
+h2[id^=sec-]{scroll-margin-top:76px}
+.pts td{padding:4px 3px}.pts input{min-height:42px;padding:7px 8px}.pts .pN,.pts .pE{text-align:right;min-width:128px}.pts .pn{min-width:84px}.pts .ix{color:var(--mut);font-size:13px;width:26px;text-align:center}
+.pts tr.bad input{border-color:var(--red)}
+button.x{background:transparent;color:var(--mut);min-height:40px;min-width:40px;padding:0;font-weight:400}button.x:hover{color:var(--red)}
+.mapwin{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}.mapwin[hidden]{display:none}
+.mwbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--hdr);color:#13321b}
+.mwbar h2{font-size:18px;margin:0 6px 0 0}
+.mwbar .seg{border-color:rgba(0,0,0,.25);flex:none}.mwbar .seg button{color:var(--yelink);min-height:40px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.mwbar .seg button[aria-pressed=true]{background:#17160f;color:#fff}
+.mwbar .chk{color:var(--yelink)}
+.mwclose{margin-left:auto;background:#17160f;color:#fff;min-height:40px;padding:6px 14px}
+.mwbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.mwbody .fig{border-radius:0;border:0;min-height:0;height:100%}
+.mwbody .fig>svg{cursor:crosshair}
+.mwside{border-left:1px solid var(--line);overflow:auto;padding:14px;background:var(--bg)}
+.mwside h3{margin:16px 0 6px}
+.status{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.5}
+@media(max-width:800px){.mwbody{grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto;overflow:auto}.mwside{border-left:0;border-top:1px solid var(--line)}.mwbar h2{font-size:16px;width:100%}}
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}.dlg[hidden]{display:none}
+.dlgbox{background:var(--bg);border-radius:16px;padding:20px;width:min(400px,100%);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.dlgbox #pno{font-size:22px;font-weight:700;text-align:center}
+.toast{z-index:70}
+.hrow{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;align-items:flex-start}
+.top h1{letter-spacing:.01em}
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-bottom:14px}
+.dev{text-align:right;line-height:1.25}.dev .dl{display:block;font-size:13px;opacity:.75}.dev b{display:block;font-size:18px}.dev .role{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;color:#1e7a3a}
+.bgsel{position:relative;display:flex;align-items:center;gap:8px;font-size:14px}
+.bgsel .seg{border-color:rgba(19,50,27,.3);background:rgba(255,255,255,.5)}.bgsel .seg button{color:#13321b;min-height:38px;padding:4px 12px;font-size:14px;white-space:nowrap;flex:none}
+.bgsel .seg button[aria-pressed=true]{background:#13321b;color:#fff}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.2)}.pop[hidden]{display:none}
+.pop input[type=color]{height:44px;padding:2px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}.sw button{min-height:32px;padding:0;border:1px solid rgba(0,0,0,.2);border-radius:8px}
+@media(max-width:600px){.hright{align-items:flex-start}.dev{text-align:left}}
+.dd{position:relative}
+.ddm{position:absolute;left:0;top:calc(100% + 6px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:270px;box-shadow:0 12px 30px rgba(0,0,0,.2)}.ddm[hidden]{display:none}
+.ddm button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:10px 12px;border-radius:8px}
+.ddm button:hover,.ddm button:focus-visible{background:var(--card)}
+.ddm b{display:block}.ddm span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.brand{display:flex;align-items:center;gap:18px}.brand .logo3d{flex:none;width:92px;height:92px;perspective:700px;margin-bottom:12px}
+.logo3d img{width:100%;height:100%;border-radius:16px;display:block;box-shadow:0 14px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.6) inset;animation:sway 7s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes sway{0%,100%{transform:rotateY(-24deg) rotateX(4deg)}50%{transform:rotateY(24deg) rotateX(4deg)}}
+@media(prefers-reduced-motion:reduce){.logo3d img{animation:none;transform:rotateY(-12deg)}}
+@media(max-width:600px){.brand{gap:12px}.brand .logo3d{width:64px;height:64px}}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffc929">
+<meta name="theme-color" content="#c8f1cf">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>ชุดเครื่องมืองานสำรวจ</h1>
-<p>แอปย่อยสำหรับงานรังวัด — คำนวณในเครื่องทั้งหมด ไม่ส่งข้อมูลออกไปที่ใด</p>
+<div class="hrow">
+<div class="brand"><div class="logo3d" aria-hidden="true"><img alt="" src="data:image/webp;base64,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"></div>
+<div><h1>SURVEY TH PLUS+</h1>
+<p>ชุดเครื่องมือสำหรับงานสำรวจ - รังวัด - จัดทำแผนที่</p></div></div>
+<div class="hright">
+<div class="dev"><span class="dl">ผู้พัฒนา</span><b>นายภูวเนตร พลแหลม</b><span class="role">ENGINEER</span></div>
+<div class="bgsel"><span>พื้นหลัง</span><div class="seg" id="bgseg"><button type="button" data-v="light" aria-pressed="false">ขาว</button><button type="button" data-v="dark" aria-pressed="false">ดำ</button><button type="button" data-v="custom" aria-pressed="false" id="bgpick" aria-haspopup="dialog">เลือกสี</button></div>
+<div class="pop" id="bgpop" hidden role="dialog" aria-label="เลือกสีพื้นหลัง">
+<div class="sw" id="bgsw"></div>
+<label for="bgcol">สีอื่น ๆ</label><input type="color" id="bgcol" value="#eef6ee">
+<div class="row" style="margin-top:8px"><button type="button" class="ghost" id="bgclose">ปิด</button></div>
+</div></div>
+</div>
+</div>
 <nav id="nav">
 <a href="#local-grid" data-app="local-grid">1 · 0 ลอย → ค่าพิกัด</a>
 <a href="#latlon-utm" data-app="latlon-utm">2 · Lat/Long ↔ UTM</a>
@@ -87,30 +147,45 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:32px}
 
 <!-- ===== APP 1 ===== -->
 <section class="app" id="app-local-grid">
-<h2>ขั้นที่ 1 · ป้อนค่าจุด 0 ลอย (รวมหมุดอ้างอิง)</h2>
+<div class="menubar" role="toolbar" aria-label="เมนูแอป 0 ลอย">
+<button type="button" data-go="sec-pts">ป้อนหมุด</button>
+<button type="button" data-go="sec-ctl">หมุดอ้างอิง</button>
+<button type="button" data-go="sec-res">ผลค่าพิกัด</button>
+<button type="button" data-go="sec-par">รายการแปลง</button>
+<button type="button" class="hi" id="openMap">ขึ้นรูปแผนที่</button>
+<div class="dd"><button type="button" id="expBtn" aria-haspopup="menu" aria-expanded="false">ส่งออกข้อมูล ▾</button>
+<div class="ddm" id="expMenu" role="menu" hidden>
+<button type="button" role="menuitem" data-exp="kmz"><b>KMZ</b><span>หมุด + รูปแปลง สำหรับ Google Earth</span></button>
+<button type="button" role="menuitem" data-exp="txt"><b>Notepad (.txt)</b><span>หมุด, พิกัด ( N ), พิกัด ( E )</span></button>
+<button type="button" role="menuitem" data-exp="xlsx"><b>Excel (.xlsx)</b><span>หมุด, พิกัด ( N ), พิกัด ( E )</span></button>
+</div></div>
+<button type="button" class="sp" id="newJob">เริ่มงานใหม่</button>
+</div>
+
 <div class="grid g2">
 <div>
-<div class="row" style="margin-bottom:8px">
-<div><label>ลำดับคอลัมน์</label><div class="seg" id="ord1"><button aria-pressed="true" data-v="NE">ชื่อ N E (Z)</button><button aria-pressed="false" data-v="EN">ชื่อ E N (Z)</button></div></div>
+<h2 id="sec-pts">1 · ป้อนค่าจุด 0 ลอย</h2>
+<div class="card scroll">
+<table class="pts"><thead><tr><th>#</th><th>หมุด</th><th>พิกัด ( N )</th><th>พิกัด ( E )</th><th></th></tr></thead>
+<tbody id="pbody"></tbody></table>
+<div class="row" style="margin-top:10px"><button type="button" id="addPt">+ เพิ่มหมุด</button></div>
+<p class="note" style="margin:8px 0 0">กด Enter ที่ช่อง E เพื่อขึ้นหมุดถัดไป · วางข้อมูลหลายบรรทัดจาก Excel (หมุด N E) ลงช่องใดก็ได้</p>
+<p class="note" id="ptmsg" style="margin:4px 0 0"></p>
 </div>
-<label for="in1">วางข้อมูล 1 จุดต่อบรรทัด คั่นด้วยเว้นวรรค, จุลภาค หรือแท็บ (คัดลอกจาก Excel ได้)</label>
-<textarea id="in1" spellcheck="false"></textarea>
-<div class="row" style="margin-top:10px"><button class="ghost" id="clr1">ล้างข้อมูล</button></div>
 </div>
 <div>
-<h3 style="margin-top:0">ขั้นที่ 2 · เลือกหมุดอ้างอิง แล้วกรอกค่าพิกัดจริง</h3>
+<h2 id="sec-ctl">2 · หมุดอ้างอิง (ค่าพิกัดจริง)</h2>
 <div class="card scroll">
 <table class="ctl"><thead><tr><th>หมุด</th><th>N (0 ลอย)</th><th>E (0 ลอย)</th><th>N (พิกัดจริง)</th><th>E (พิกัดจริง)</th></tr></thead>
 <tbody>
-<tr><td><input id="cA" value="A" list="pl1"></td><td><input class="n" id="aN" inputmode="decimal"></td><td><input class="n" id="aE" inputmode="decimal"></td><td><input class="n" id="aGN" inputmode="decimal"></td><td><input class="n" id="aGE" inputmode="decimal"></td></tr>
-<tr><td><input id="cB" value="B" list="pl1"></td><td><input class="n" id="bN" inputmode="decimal"></td><td><input class="n" id="bE" inputmode="decimal"></td><td><input class="n" id="bGN" inputmode="decimal"></td><td><input class="n" id="bGE" inputmode="decimal"></td></tr>
+<tr><td><input id="cA" list="pl1" placeholder="หมุด A"></td><td><input class="n" id="aN" inputmode="decimal"></td><td><input class="n" id="aE" inputmode="decimal"></td><td><input class="n" id="aGN" inputmode="decimal"></td><td><input class="n" id="aGE" inputmode="decimal"></td></tr>
+<tr><td><input id="cB" list="pl1" placeholder="หมุด B"></td><td><input class="n" id="bN" inputmode="decimal"></td><td><input class="n" id="bE" inputmode="decimal"></td><td><input class="n" id="bGN" inputmode="decimal"></td><td><input class="n" id="bGE" inputmode="decimal"></td></tr>
 </tbody></table>
 <datalist id="pl1"></datalist>
 <p class="note" id="auto1" style="margin:8px 0 0"></p>
 <div class="row" style="margin-top:12px">
-<div><label for="mode1">วิธีปรับ</label>
+<div><label for="mode1">วิธีปรับ (ไม่ใช้ค่า K)</label>
 <select id="mode1"><option value="rigidA">หมุน + เลื่อน ยึดหมุด A ตรง</option><option value="rigid">หมุน + เลื่อน กระจายค่าคลาดที่กึ่งกลาง A–B</option></select></div>
-<div><label for="dz">ปรับระดับ ΔZ (ม.)</label><input class="n" id="dz" value="0" inputmode="decimal"></div>
 </div>
 </div>
 </div>
@@ -118,42 +193,16 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:32px}
 <div class="stats" id="stats1"></div>
 <p id="msg1" class="note"></p>
 
-<h2 style="margin-top:28px">ขั้นที่ 3 · ผลค่าพิกัด</h2>
-<div class="grid">
-<div><div class="card scroll"><table id="out1"></table></div>
-<div class="row" style="margin-top:10px"><button id="copy1">คัดลอกผล (CSV)</button></div></div>
-<div>
-<div class="mapbar"><span class="note">ค่า UTM บนแผนที่:</span>
-<div class="seg" id="zone1"><button data-v="47" aria-pressed="false">โซน 47</button><button data-v="48" aria-pressed="false">โซน 48</button></div>
-<div class="seg" id="dat1"><button data-v="W" aria-pressed="false">WGS84</button><button data-v="I" aria-pressed="false">Indian 1975</button></div>
-<label class="chk"><input type="checkbox" id="lbl1"> แสดงค่า N, E ที่จุด</label></div>
-<div class="fig" id="fig1"><svg id="svg1" role="img" aria-label="แผนผังหมุดหลังแปลงค่าพิกัด"><g id="bm1"></g><g id="ov1"></g></svg>
-<div class="attr" id="attr1"></div>
-<div class="zbar"><button id="zin1" aria-label="ขยาย">+</button><button id="zout1" aria-label="ย่อ">−</button><button id="zfit1" aria-label="พอดีกรอบ">พอดี</button><button id="zfs1" aria-label="เต็มจอ">⤢</button><button id="zmap1" aria-pressed="false">แผนที่: ปิด</button></div>
-<div class="zread" id="zread1"></div></div>
-<p class="note" style="margin:6px 0 0">ลากเพื่อเลื่อน · ล้อเมาส์หรือใช้สองนิ้วถ่างเพื่อย่อ/ขยาย · ดับเบิลคลิกเพื่อขยายตรงจุดนั้น</p>
-<details id="mapbox1"><summary>ตั้งค่าแผนที่ซ้อน</summary>
-<div class="card" style="margin-top:8px">
-<h3 style="margin-top:0">แผนที่ออนไลน์</h3>
-<div class="row"><div><label for="bmsrc1">พื้นหลัง</label><select id="bmsrc1"><option value="sat">ภาพดาวเทียม (Esri)</option><option value="street">แผนที่ถนน (Esri)</option><option value="topo">แผนที่ภูมิประเทศ (Esri)</option><option value="off">ไม่ใช้แผนที่ออนไลน์</option></select></div>
-</div>
-<p class="note" id="bminfo1" style="margin:6px 0 0">Indian 1975 ใช้ค่าพารามิเตอร์ที่เลือกไว้ในแอป 2 · แผนที่ออนไลน์ต้องเปิดจากไฟล์ .html ในเครื่อง (บนหน้า claude.ai โหลดแผนที่ภายนอกไม่ได้)</p>
-<h3>ไฟล์แผนที่ของคุณ</h3>
-<label for="mapimg1">1) เลือกไฟล์แผนที่ (JPG / PNG) และไฟล์ world file ถ้ามี (.jgw .pgw .tfw .wld) — เลือกพร้อมกันได้</label>
-<input type="file" id="mapimg1" accept=".jpg,.jpeg,.png,.webp,.gif,.jgw,.pgw,.tfw,.wld,.jpw,.pngw,image/*" multiple>
-<p class="note" id="mapinfo1" style="margin:6px 0 10px"></p>
-<label>2) ถ้าไม่มี world file ให้กรอกพิกัดมุมภาพ (ภาพต้องหันทิศเหนือขึ้น)</label>
-<div class="row"><div><label for="tlN">มุมซ้ายบน N</label><input class="n" id="tlN" inputmode="decimal"></div><div><label for="tlE">มุมซ้ายบน E</label><input class="n" id="tlE" inputmode="decimal"></div></div>
-<div class="row" style="margin-top:8px"><div><label for="brN">มุมขวาล่าง N</label><input class="n" id="brN" inputmode="decimal"></div><div><label for="brE">มุมขวาล่าง E</label><input class="n" id="brE" inputmode="decimal"></div></div>
-<div class="row" style="margin-top:10px"><div><label for="mapop1">ความทึบแผนที่</label><input type="range" id="mapop1" min="10" max="100" value="70" style="padding:0"></div>
-<div><button class="ghost" id="mapfit1" type="button">ซูมไปที่แผนที่</button></div></div>
-<p class="note" style="margin:10px 0 0">แผนที่ต้องอยู่ในระบบพิกัดเดียวกับผลค่าพิกัด (เช่น UTM โซน 48 Indian 1975 หรือ WGS84) · ไฟล์ภาพอยู่ในเครื่องคุณเท่านั้น ไม่ถูกอัปโหลด และต้องเลือกใหม่ทุกครั้งที่เปิดหน้า</p>
-</div></details>
-<p class="note">หมุดอ้างอิงสีแดง · จุดอื่นสีดำ · ลูกศรแดงคือทิศเหนือของระบบ 0 ลอยหลังหมุนแล้ว</p>
-</div>
-</div>
+<h2 id="sec-res" style="margin-top:28px">3 · ผลค่าพิกัด</h2>
+<div class="card scroll"><table id="out1"></table></div>
+<div class="row" style="margin-top:10px"><button type="button" id="copy1">คัดลอกผล (CSV)</button><button type="button" class="ghost" id="openMap2">ขึ้นรูปแผนที่</button></div>
+
+<h2 id="sec-par" style="margin-top:28px">4 · รายการแปลง</h2>
+<div class="card scroll"><table id="plist2"></table></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="copyP2">คัดลอกรายการแปลง (CSV)</button></div>
+
 <details><summary>หลักการคำนวณ</summary>
-<p class="note">ไม่ใช้ค่า K (scale factor) — ระยะทุกเส้นคงเดิมตามที่วัดในสนาม ใช้แค่การหมุนและเลื่อน: มุมหมุน θ = อะซิมุทพิกัด A→B − อะซิมุท 0 ลอย A→B แล้วเลื่อนให้หมุด A ตรง (หรือให้กึ่งกลาง A–B ตรง เพื่อแบ่งค่าคลาดให้ A และ B เท่ากัน) ค่าคลาดที่หมุด B คือส่วนต่างระยะ A–B ของทั้งสองระบบ ใช้ตรวจว่าป้อนหมุดถูกหรือไม่</p>
+<p class="note">ไม่ใช้ค่า K (scale factor) — ระยะทุกเส้นคงเดิมตามที่วัดในสนาม ใช้แค่การหมุนและเลื่อน: มุมหมุน θ = อะซิมุทพิกัด A→B − อะซิมุท 0 ลอย A→B แล้วเลื่อนให้หมุด A ตรง (หรือให้กึ่งกลาง A–B ตรง) · เนื้อที่แปลงคำนวณจากค่าพิกัดด้วยสูตร Shoelace (1 ไร่ = 1,600 ตร.ม., 1 งาน = 400 ตร.ม., 1 ตร.วา = 4 ตร.ม.) · ข้อมูลไม่ถูกบันทึกไว้ เปิดแอปใหม่ทุกครั้งจะว่าง — คัดลอกผลเก็บไว้ก่อนปิด</p>
 </details>
 </section>
 
@@ -200,6 +249,53 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:32px}
 </section>
 
 </div></main>
+
+<!-- ===== MAP WINDOW ===== -->
+<div class="mapwin" id="mapwin" hidden role="dialog" aria-modal="true" aria-labelledby="mwtitle">
+<div class="mwbar">
+<h2 id="mwtitle">หน้าต่างแผนที่ · ขึ้นรูปแปลง</h2>
+<div class="seg" id="zone1"><button type="button" data-v="47" aria-pressed="false">โซน 47</button><button type="button" data-v="48" aria-pressed="false">โซน 48</button></div>
+<div class="seg" id="dat1"><button type="button" data-v="W" aria-pressed="false">WGS84</button><button type="button" data-v="I" aria-pressed="false">Indian 1975</button></div>
+<label class="chk"><input type="checkbox" id="lbl1"> แสดงค่า N, E</label>
+<button type="button" class="mwclose" id="closeMap">ปิดหน้าต่าง ✕</button>
+</div>
+<div class="mwbody">
+<div class="fig" id="fig1"><svg id="svg1" role="img" aria-label="แผนที่หมุดและรูปแปลง"><g id="bm1"></g><g id="ov1"></g></svg>
+<div class="attr" id="attr1"></div>
+<div class="zbar"><button type="button" id="zin1" aria-label="ขยาย">+</button><button type="button" id="zout1" aria-label="ย่อ">−</button><button type="button" id="zfit1">พอดี</button><button type="button" id="zfs1" aria-label="เต็มจอ">⤢</button><button type="button" id="zmap1" aria-pressed="false">แผนที่: ปิด</button></div>
+<div class="zread" id="zread1"></div></div>
+<aside class="mwside">
+<div class="status" id="dstat"></div>
+<div class="row" style="margin-top:8px"><button type="button" class="ghost" id="undo1">↶ ย้อนกลับ</button><button type="button" class="ghost" id="cancelDraw">ยกเลิกเส้นนี้</button></div>
+<p class="note" style="margin:8px 0 0">คลิกหมุดทีละจุดเพื่อขีดรูปแปลง · คลิกหมุดแรกซ้ำเพื่อปิดแปลง · <b>คลิกขวา</b> = ย้อนกลับ · ลาก = เลื่อนแผนที่ · ล้อเมาส์ = ย่อ/ขยาย</p>
+<h3>แปลงที่ขีดแล้ว</h3>
+<div class="scroll"><table id="plist1"></table></div>
+<div class="row" style="margin-top:8px"><button type="button" class="ghost" id="copyP1">คัดลอกรายการแปลง</button></div>
+<details id="mapbox1"><summary>ตั้งค่าแผนที่ซ้อน</summary>
+<div style="margin-top:8px">
+<label for="bmsrc1">แผนที่ออนไลน์</label><select id="bmsrc1"><option value="sat">ภาพดาวเทียม (Esri)</option><option value="street">แผนที่ถนน (Esri)</option><option value="topo">แผนที่ภูมิประเทศ (Esri)</option><option value="off">ไม่ใช้แผนที่ออนไลน์</option></select>
+<p class="note" id="bminfo1" style="margin:6px 0 0">Indian 1975 ใช้ค่าพารามิเตอร์ที่เลือกในแอป 2 · บนหน้า claude.ai โหลดแผนที่ออนไลน์ไม่ได้ ใช้ได้เมื่อเปิดจาก GitHub หรือไฟล์ในเครื่อง</p>
+<label for="mapimg1" style="margin-top:12px">ไฟล์แผนที่ของคุณ (JPG/PNG + world file ถ้ามี)</label>
+<input type="file" id="mapimg1" accept=".jpg,.jpeg,.png,.webp,.gif,.jgw,.pgw,.tfw,.wld,.jpw,.pngw,image/*" multiple>
+<p class="note" id="mapinfo1" style="margin:6px 0 8px"></p>
+<div class="row"><div><label for="tlN">มุมซ้ายบน N</label><input class="n" id="tlN" inputmode="decimal"></div><div><label for="tlE">มุมซ้ายบน E</label><input class="n" id="tlE" inputmode="decimal"></div></div>
+<div class="row" style="margin-top:8px"><div><label for="brN">มุมขวาล่าง N</label><input class="n" id="brN" inputmode="decimal"></div><div><label for="brE">มุมขวาล่าง E</label><input class="n" id="brE" inputmode="decimal"></div></div>
+<div class="row" style="margin-top:10px"><div><label for="mapop1">ความทึบแผนที่</label><input type="range" id="mapop1" min="10" max="100" value="70" style="padding:0"></div><div><button type="button" class="ghost" id="mapfit1">ซูมไปที่แผนที่</button></div></div>
+</div></details>
+</aside>
+</div>
+</div>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt">
+<form class="dlgbox" id="dlgf">
+<h3 id="dlgt" style="margin-top:0">บันทึกรูปแปลง</h3>
+<p class="note" id="dlginfo" style="margin:0 0 10px"></p>
+<label for="pno">แปลงที่</label>
+<input id="pno" inputmode="numeric" autocomplete="off">
+<p class="warn" id="dlgerr" style="margin:6px 0 0;min-height:1.4em"></p>
+<div class="row" style="margin-top:6px"><button type="submit">บันทึก</button><button type="button" class="ghost" id="dlgcancel">ยกเลิก</button></div>
+</form>
+</div>
 <div class="toast" id="toast">คัดลอกแล้ว</div>
 
 <script>
@@ -209,7 +305,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=v=>Number.isFinite(v)?v.toFixed(3):'—';
 const D=Math.PI/180;
 const store={get(k,d){try{const v=localStorage.getItem('svy_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('svy_'+k,v)}catch(e){}}};
-const toast=()=>{const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1200)};
+let toastT=0;const toast=(m='คัดลอกแล้ว')=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600)};
 const copy=txt=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(toast).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast()}catch(e){}ta.remove()})};
 const isNum=s=>/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(s);
 const toks=l=>l.trim().split(/[\s,;\t]+/).filter(Boolean);
@@ -224,124 +320,248 @@ function route(){const h=location.hash.slice(1);const a=apps.includes(h)?h:store
  if(a==='local-grid')draw1()}
 window.addEventListener('hashchange',route);
 
+
+/* ---------- background theme ---------- */
+const SW=['#ffffff','#f4f1ea','#eef6ee','#e8f1fb','#fdf0f0','#fff8dd','#1a1a1a','#0f2a1a','#10213a','#2b1630','#33261a','#26323a'];
+function hexRGB(c){c=c.replace('#','');return[0,2,4].map(i=>parseInt(c.substr(i,2),16))}
+function mix(a,b,t){const A=hexRGB(a),B=hexRGB(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function lum(c){const [r,g,b]=hexRGB(c).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b}
+function applyBg(mode,col){const r=document.documentElement;for(const v of ['--bg','--card','--line'])r.style.removeProperty(v);
+ if(mode==='custom'&&/^#[0-9a-f]{6}$/i.test(col)){const dk=lum(col)<.4;r.dataset.theme=dk?'dark':'light';r.style.setProperty('--bg',col);r.style.setProperty('--card',mix(col,dk?'#ffffff':'#000000',.05));r.style.setProperty('--line',mix(col,dk?'#ffffff':'#000000',.16))}
+ else r.dataset.theme=mode==='dark'?'dark':'light';
+ for(const b of $('bgseg').children)b.setAttribute('aria-pressed',b.dataset.v===mode);
+ store.set('bgmode',mode);if(col)store.set('bgcol',col);if(typeof draw1==='function')try{draw1()}catch(e){}}
+$('bgsw').innerHTML=SW.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-label="สี '+c+'"></button>').join('');
+$('bgseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v==='custom'){$('bgpop').hidden=!$('bgpop').hidden;applyBg('custom',$('bgcol').value)}else{$('bgpop').hidden=true;applyBg(b.dataset.v)}});
+$('bgsw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('bgcol').value=b.dataset.c;applyBg('custom',b.dataset.c)});
+$('bgcol').addEventListener('input',e=>applyBg('custom',e.target.value));
+$('bgclose').addEventListener('click',()=>$('bgpop').hidden=true);
+document.addEventListener('click',e=>{if(!$('bgpop').hidden&&!e.target.closest('.bgsel'))$('bgpop').hidden=true});
+$('bgcol').value=store.get('bgcol','#eef6ee');applyBg(store.get('bgmode','light'),store.get('bgcol','#eef6ee'));
+
 /* ================= APP 1 : 0 ลอย → พิกัด ================= */
-const ids1=['cA','cB','aN','aE','aGN','aGE','bN','bE','bGN','bGE','dz','mode1','in1'];
-const def1={aN:'1000.000',aE:'1000.000',aGN:'1924512.345',aGE:'262318.770',bN:'1000.000',bE:'1150.000',bGN:'1924530.112',bGE:'262467.712',
- in1:'A 1000.000 1000.000\nP1 1025.400 1010.250 101.250\nP2 1048.120 1062.800 101.410\nP3 1012.660 1121.335 100.980\nP4 985.300 1088.900\nB 1000.000 1150.000'};
-for(const k of ids1){const el=$(k);const v=store.get('1_'+k,def1[k]);if(v!=null)el.value=v;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.selectedIndex=0;el.addEventListener('input',()=>{store.set('1_'+k,el.value);calc1()})}
-let ord1=store.get('1_ord','NE');
-function setOrd(){for(const b of $('ord1').children)b.setAttribute('aria-pressed',b.dataset.v===ord1)}
-$('ord1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ord1=b.dataset.v;store.set('1_ord',ord1);setOrd();calc1()});
-setOrd();
-let CRS={z:+store.get('1_zone','48'),dat:store.get('1_dat','W')};let T1=null,rows1=[];const MAP={on:false,url:null,w:0,h:0,wf:null,aff:null,op:.7};const V={z:1,ox:0,oy:0};let VW={};
+// ข้อมูลงานไม่ถูกเก็บไว้ — เปิดใหม่ทุกครั้งจะว่าง (ล้างข้อมูลเก่าที่เคยบันทึก)
+try{for(const k of Object.keys(localStorage))if(/^svy_1_/.test(k)&&!/^svy_1_(zone|dat|lbl|bmsrc1)$/.test(k))localStorage.removeItem(k)}catch(e){}
+let CRS={z:+store.get('1_zone','48'),dat:store.get('1_dat','W')};
+let T1=null,rows1=[],LOCAL=true,ptIdx=new Map(),parcels=[],cur=[],hover=null,MS=null;
+const MAP={on:false,url:null,w:0,h:0,wf:null,aff:null,op:.7};const V={z:1,ox:0,oy:0};let VW={};
+const key=s=>String(s).trim().toLowerCase();
+
+/* ---- point table ---- */
+const pbody=$('pbody');
+function addRow(nm='',n='',e='',after=null){const tr=document.createElement('tr');
+ tr.innerHTML='<td class="ix"></td><td><input class="pn" autocomplete="off" aria-label="หมุด"></td><td><input class="n pN" inputmode="decimal" aria-label="พิกัด N"></td><td><input class="n pE" inputmode="decimal" aria-label="พิกัด E"></td><td><button type="button" class="x" aria-label="ลบหมุดนี้">✕</button></td>';
+ tr.querySelector('.pn').value=nm;tr.querySelector('.pN').value=n;tr.querySelector('.pE').value=e;
+ if(after&&after.nextSibling)pbody.insertBefore(tr,after.nextSibling);else pbody.appendChild(tr);renum();return tr}
+function renum(){[...pbody.rows].forEach((r,i)=>r.cells[0].textContent=i+1)}
+$('addPt').addEventListener('click',()=>{const last=pbody.rows[pbody.rows.length-1];const tr=(last&&!last.querySelector('.pn').value&&!last.querySelector('.pN').value)?last:addRow();tr.querySelector('.pn').focus()});
+pbody.addEventListener('input',calc1);
+pbody.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const tr=b.closest('tr');if(pbody.rows.length>1)tr.remove();else tr.querySelectorAll('input').forEach(i=>i.value='');renum();calc1()});
+pbody.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const tr=e.target.closest('tr');
+ if(e.target.classList.contains('pn'))tr.querySelector('.pN').focus();
+ else if(e.target.classList.contains('pN'))tr.querySelector('.pE').focus();
+ else{const nx=tr.nextElementSibling||addRow('','','',tr);nx.querySelector('.pn').focus()}});
+pbody.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(!/[\n\t]/.test(t.trim()))return;e.preventDefault();
+ let tr=e.target.closest('tr');const lines=t.split(/\r?\n/).map(toks).filter(x=>x.length>=2);let first=true;
+ for(const tk of lines){let nm,nums;if(!isNum(tk[0])||tk.length>=3){nm=tk[0];nums=tk.slice(1)}else{nm='';nums=tk}
+  const vals=[nm,nums[0]||'',nums[1]||''];
+  const empty=tr&&![...tr.querySelectorAll('input')].some(i=>i.value.trim());
+  const row=(first&&tr&&empty)?tr:addRow('','','',tr);first=false;
+  row.querySelector('.pn').value=vals[0];row.querySelector('.pN').value=vals[1];row.querySelector('.pE').value=vals[2];tr=row}
+ calc1();toast('วางข้อมูล '+lines.length+' หมุด')});
+function getPts(){const list=[],bad=[],seen=new Set(),dup=[];
+ for(const tr of pbody.rows){const [a,b,c]=[...tr.querySelectorAll('input')].map(i=>i.value.trim());tr.classList.remove('bad');
+  if(!a&&!b&&!c)continue;const n=parseFloat(b),e=parseFloat(c);
+  if(!a||!Number.isFinite(n)||!Number.isFinite(e)){if(a&&b&&c||document.activeElement.closest('tr')!==tr)tr.classList.add('bad');bad.push(tr.rowIndex);continue}
+  if(seen.has(key(a)))dup.push(a);seen.add(key(a));list.push({name:a,n,e})}
+ return{list,bad,dup}}
+
+/* ---- transform ---- */
 function solve1(){
  const g=k=>parseFloat($(k).value);
  const A={n:g('aN'),e:g('aE'),N:g('aGN'),E:g('aGE')},B={n:g('bN'),e:g('bE'),N:g('bGN'),E:g('bGE')};
- if(![A.n,A.e,A.N,A.E,B.n,B.e,B.N,B.E].every(Number.isFinite))return {err:'กรอกค่าหมุดอ้างอิงให้ครบทั้ง 2 หมุด'};
- // ใช้ระบบ x=E, y=N
+ if(![A.n,A.e,A.N,A.E,B.n,B.e,B.N,B.E].every(Number.isFinite))return {err:'ยังไม่ได้กรอกหมุดอ้างอิงครบ 2 หมุด — ตอนนี้แสดงเป็นค่า 0 ลอย'};
  const dxl=B.e-A.e,dyl=B.n-A.n,dxg=B.E-A.E,dyg=B.N-A.N;
  const Ll=Math.hypot(dxl,dyl),Lg=Math.hypot(dxg,dyg);
  if(Ll<1e-6||Lg<1e-6)return {err:'หมุด A และ B ต้องไม่ใช่ตำแหน่งเดียวกัน'};
- const theta=Math.atan2(dyg,dxg)-Math.atan2(dyl,dxl);
- const mode=$('mode1').value;const s=1;
- const a=s*Math.cos(theta),b=s*Math.sin(theta);
+ const theta=Math.atan2(dyg,dxg)-Math.atan2(dyl,dxl),a=Math.cos(theta),b=Math.sin(theta);
  let tx,ty;
- if(mode==='rigid'){const cx=(A.e+B.e)/2,cy=(A.n+B.n)/2,gx=(A.E+B.E)/2,gy=(A.N+B.N)/2;tx=gx-(a*cx-b*cy);ty=gy-(b*cx+a*cy)}
+ if($('mode1').value==='rigid'){const cx=(A.e+B.e)/2,cy=(A.n+B.n)/2,gx=(A.E+B.E)/2,gy=(A.N+B.N)/2;tx=gx-(a*cx-b*cy);ty=gy-(b*cx+a*cy)}
  else{tx=A.E-(a*A.e-b*A.n);ty=A.N-(b*A.e+a*A.n)}
  const az=(dx,dy)=>{let r=Math.atan2(dx,dy);if(r<0)r+=2*Math.PI;return r};
- return {A,B,a,b,tx,ty,s,theta,Ll,Lg,ppm:(Lg/Ll-1)*1e6,azl:az(dxl,dyl),azg:az(dxg,dyg),dz:parseFloat($('dz').value)||0};
+ return {A,B,a,b,tx,ty,theta,Ll,Lg,ppm:(Lg/Ll-1)*1e6,azl:az(dxl,dyl),azg:az(dxg,dyg)};
 }
 const apply1=(T,n,e)=>({N:T.ty+T.b*e+T.a*n,E:T.tx+T.a*e-T.b*n});
-let P1={list:[],bad:[]};
-function parse1(){const list=[],bad=[];
- $('in1').value.split(/\r?\n/).forEach((l,i)=>{const t=toks(l);if(!t.length)return;let name,nums;
-  if(!isNum(t[0])){name=t[0];nums=t.slice(1)}else if(t.length>=3){name=t[0];nums=t.slice(1)}else{name='จุด'+(i+1);nums=t}
-  nums=nums.map(Number);if(nums.length<2||!nums.slice(0,2).every(Number.isFinite)){bad.push(i+1);return}
-  const [n,e]=ord1==='NE'?[nums[0],nums[1]]:[nums[1],nums[0]];list.push({name,n,e,z:Number.isFinite(nums[2])?nums[2]:null})});
- return{list,bad}}
+let P1={list:[],bad:[],dup:[]};
 function autofill1(){
- const map=new Map(P1.list.map(p=>[p.name.toLowerCase(),p]));
+ const map=new Map(P1.list.map(p=>[key(p.name),p]));
  $('pl1').innerHTML=P1.list.map(p=>'<option value="'+esc(p.name)+'">').join('');
  const msg=[];
- for(const [c,nk,ek] of [['cA','aN','aE'],['cB','bN','bE']]){const nm=$(c).value.trim(),p=map.get(nm.toLowerCase());
+ for(const [c,nk,ek] of [['cA','aN','aE'],['cB','bN','bE']]){const nm=$(c).value.trim(),p=map.get(key(nm));
   for(const k of [nk,ek]){$(k).readOnly=!!p;$(k).classList.toggle('auto',!!p)}
   if(p){$(nk).value=p.n.toFixed(3);$(ek).value=p.e.toFixed(3);msg.push(nm+' ✓')}
   else if(nm)msg.push(nm+' ไม่พบในรายการ — กรอกค่า 0 ลอยเอง')}
- $('auto1').textContent='ค่า 0 ลอยดึงจากรายการจุดในขั้นที่ 1 อัตโนมัติ: '+msg.join(' · ');
+ $('auto1').textContent=msg.length?'ค่า 0 ลอยดึงจากตารางหมุดอัตโนมัติ: '+msg.join(' · '):'พิมพ์หรือเลือกชื่อหมุดอ้างอิงจากตารางหมุด แล้วกรอกค่าพิกัดจริง';
 }
+for(const k of ['cA','cB','aN','aE','aGN','aGE','bN','bE','bGN','bGE'])$(k).addEventListener('input',calc1);
+$('mode1').addEventListener('change',calc1);
+
+/* ---- parcels ---- */
+const shoelace=c=>{let s=0;for(let i=0;i<c.length;i++){const p=c[i],q=c[(i+1)%c.length];s+=p.E*q.N-q.E*p.N}return s/2};
+function rngw(a){const r=Math.floor(a/1600),g=Math.floor((a-r*1600)/400),w=(a-r*1600-g*400)/4;return r+'-'+g+'-'+w.toFixed(1)}
+function pgeom(names){const c=names.map(n=>ptIdx.get(key(n)));if(c.some(x=>!x))return null;
+ const A=Math.abs(shoelace(c));let per=0;for(let i=0;i<c.length;i++){const p=c[i],q=c[(i+1)%c.length];per+=Math.hypot(q.E-p.E,q.N-p.N)}return{c,A,per}}
+function renderParcels(){
+ const head='<thead><tr><th>แปลงที่</th><th>หมุด</th><th>ตร.ม.</th><th>ไร่-งาน-ตร.วา</th><th></th></tr></thead><tbody>';
+ const body=parcels.map((p,i)=>{const g=pgeom(p.names);return '<tr><td><b>'+esc(p.no)+'</b></td><td style="text-align:left;white-space:normal">'+esc(p.names.join('-'))+'</td><td>'+(g?g.A.toFixed(2):'<span class="warn">หมุดหาย</span>')+'</td><td>'+(g?rngw(g.A):'')+'</td><td><button type="button" class="x" data-del="'+i+'" aria-label="ลบแปลงที่ '+esc(p.no)+'">✕</button></td></tr>'}).join('');
+ const empty='<tr><td colspan="5" class="note" style="white-space:normal">ยังไม่มีแปลง — กด "ขึ้นรูปแผนที่" แล้วคลิกหมุดเพื่อขีดรูปแปลง</td></tr>';
+ for(const id of ['plist1','plist2'])$(id).innerHTML=head+(body||empty)+'</tbody>';
+}
+for(const id of ['plist1','plist2'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const p=parcels.splice(+b.dataset.del,1)[0];renderParcels();draw1(false);toast('ลบแปลงที่ '+p.no+' แล้ว')});
+const parcelsCSV=()=>'Parcel,Points,Area_m2,Rai-Ngan-Wa,Perimeter_m\n'+parcels.map(p=>{const g=pgeom(p.names);return['"'+p.no+'"','"'+p.names.join('-')+'"',g?g.A.toFixed(2):'',g?rngw(g.A):'',g?g.per.toFixed(3):''].join(',')}).join('\n');
+$('copyP1').addEventListener('click',()=>copy(parcelsCSV()));$('copyP2').addEventListener('click',()=>copy(parcelsCSV()));
+
+/* ---- main calc ---- */
 function calc1(){
- P1=parse1();autofill1();
- T1=solve1();const st=$('stats1'),msg=$('msg1');
- if(T1.err){st.innerHTML='';msg.innerHTML='<span class="warn">'+esc(T1.err)+'</span>';$('out1').innerHTML='';rows1=[];draw1();return}
- const nA=esc($('cA').value||'A'),nB=esc($('cB').value||'B');
- const rA=apply1(T1,T1.A.n,T1.A.e),rB=apply1(T1,T1.B.n,T1.B.e);
- const eA=Math.hypot(rA.N-T1.A.N,rA.E-T1.A.E),eB=Math.hypot(rB.N-T1.B.N,rB.E-T1.B.E);
- st.innerHTML=[
-  ['ระยะ '+nA+'–'+nB+' (0 ลอย)',T1.Ll.toFixed(3)+' ม.'],['ระยะ '+nA+'–'+nB+' (พิกัด)',T1.Lg.toFixed(3)+' ม.'],
-  ['ต่างระยะ',(T1.Lg-T1.Ll>=0?'+':'')+(T1.Lg-T1.Ll).toFixed(3)+' ม. ('+T1.ppm.toFixed(0)+' ppm)'],
-  ['มุมหมุน (+ ทวนเข็มนาฬิกา)',angDMS(T1.theta)],['ค่าคลาดที่หมุด '+nA,eA.toFixed(3)+' ม.'],['ค่าคลาดที่หมุด '+nB,eB.toFixed(3)+' ม.']
- ].map(([k,v])=>'<div class="stat"><b>'+esc(v)+'</b><span>'+k+'</span></div>').join('');
- msg.innerHTML='อะซิมุท 0 ลอย '+angDMS(T1.azl)+' → อะซิมุทพิกัด '+angDMS(T1.azg)+' · '+(Math.abs(T1.ppm)>1000?'<span class="warn">ระยะต่างเกิน 1000 ppm — ตรวจค่าหมุดหรือการสลับ N/E</span>':'<span class="ok">ระยะสอดคล้องกันดี</span>');
- rows1=[];const bad=P1.bad;
- for(const p of P1.list){const r=apply1(T1,p.n,p.e);rows1.push({name:p.name,n:p.n,e:p.e,N:r.N,E:r.E,z:p.z==null?null:p.z+T1.dz})}
- $('out1').innerHTML='<thead><tr><th>จุด</th><th>N (0 ลอย)</th><th>E (0 ลอย)</th><th>N UTM '+CRS.z+'N</th><th>E UTM '+CRS.z+'N</th><th>Z</th></tr></thead><tbody>'+
-  (rows1.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+f3(r.n)+'</td><td>'+f3(r.e)+'</td><td><b>'+f3(r.N)+'</b></td><td><b>'+f3(r.E)+'</b></td><td>'+(r.z==null?'':f3(r.z))+'</td></tr>').join('')||'<tr><td colspan="6" class="note">ยังไม่มีจุด — วางข้อมูลทางซ้าย</td></tr>')+'</tbody>';
- if(bad.length)msg.innerHTML+='<br><span class="warn">อ่านบรรทัดที่ '+bad.join(', ')+' ไม่ได้</span>';
- draw1();
+ P1=getPts();autofill1();T1=solve1();LOCAL=!!T1.err;
+ const T=LOCAL?{a:1,b:0,tx:0,ty:0}:T1;
+ rows1=P1.list.map(p=>{const r=apply1(T,p.n,p.e);return{...p,N:r.N,E:r.E}});
+ ptIdx=new Map(rows1.map(r=>[key(r.name),r]));
+ const pm=[];if(P1.dup.length)pm.push('<span class="warn">ชื่อหมุดซ้ำ: '+esc([...new Set(P1.dup)].join(', '))+'</span>');
+ if(P1.bad.length)pm.push('<span class="warn">แถวที่ '+P1.bad.join(', ')+' ยังกรอกไม่ครบ</span>');
+ $('ptmsg').innerHTML=(rows1.length?'มี '+rows1.length+' หมุด':'')+(pm.length?' · '+pm.join(' · '):'');
+ const st=$('stats1'),msg=$('msg1');
+ if(LOCAL){st.innerHTML='';msg.innerHTML=rows1.length?'<span class="warn">'+esc(T1.err)+'</span>':''}
+ else{const nA=esc($('cA').value||'A'),nB=esc($('cB').value||'B');
+  const rA=apply1(T1,T1.A.n,T1.A.e),rB=apply1(T1,T1.B.n,T1.B.e);
+  const eA=Math.hypot(rA.N-T1.A.N,rA.E-T1.A.E),eB=Math.hypot(rB.N-T1.B.N,rB.E-T1.B.E);
+  st.innerHTML=[['ระยะ '+nA+'–'+nB+' (0 ลอย)',T1.Ll.toFixed(3)+' ม.'],['ระยะ '+nA+'–'+nB+' (พิกัด)',T1.Lg.toFixed(3)+' ม.'],
+   ['ต่างระยะ',(T1.Lg-T1.Ll>=0?'+':'')+(T1.Lg-T1.Ll).toFixed(3)+' ม. ('+T1.ppm.toFixed(0)+' ppm)'],
+   ['มุมหมุน (+ ทวนเข็มนาฬิกา)',angDMS(T1.theta)],['ค่าคลาดที่หมุด '+nA,eA.toFixed(3)+' ม.'],['ค่าคลาดที่หมุด '+nB,eB.toFixed(3)+' ม.']
+  ].map(([k,v])=>'<div class="stat"><b>'+esc(v)+'</b><span>'+k+'</span></div>').join('');
+  msg.innerHTML='อะซิมุท 0 ลอย '+angDMS(T1.azl)+' → อะซิมุทพิกัด '+angDMS(T1.azg)+' · '+(Math.abs(T1.ppm)>1000?'<span class="warn">ระยะต่างเกิน 1000 ppm — ตรวจค่าหมุดหรือการสลับ N/E</span>':'<span class="ok">ระยะสอดคล้องกันดี</span>')}
+ $('out1').innerHTML='<thead><tr><th>หมุด</th><th>N (0 ลอย)</th><th>E (0 ลอย)</th><th>N UTM '+CRS.z+'N</th><th>E UTM '+CRS.z+'N</th></tr></thead><tbody>'+
+  (rows1.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+f3(r.n)+'</td><td>'+f3(r.e)+'</td><td><b>'+(LOCAL?'—':f3(r.N))+'</b></td><td><b>'+(LOCAL?'—':f3(r.E))+'</b></td></tr>').join('')||'<tr><td colspan="5" class="note">ยังไม่มีหมุด — ป้อนในข้อ 1</td></tr>')+'</tbody>';
+ renderParcels();draw1();
 }
-function draw1(){
- const s=$('svg1'),ov=$('ov1');const W=s.clientWidth,H=s.clientHeight;if(!W||!T1||T1.err){ov.innerHTML='';$('bm1').innerHTML='';return}
- const showL=$('lbl1').checked;
- const pts=[{name:$('cA').value||'A',E:T1.A.E,N:T1.A.N,c:1},{name:$('cB').value||'B',E:T1.B.E,N:T1.B.N,c:1},...rows1.filter(r=>![$('cA').value.trim(),$('cB').value.trim()].map(x=>x.toLowerCase()).includes(r.name.toLowerCase())).map(r=>({name:r.name,E:r.E,N:r.N}))];
+
+/* ---- map window ---- */
+function openMap(){$('mapwin').hidden=false;document.body.style.overflow='hidden';V.z=1;V.ox=0;V.oy=0;setStatus();requestAnimationFrame(()=>draw1());$('closeMap').focus()}
+function closeMap(){if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){};$('mapwin').hidden=true;document.body.style.overflow='';$('openMap').focus()}
+$('openMap').addEventListener('click',openMap);$('openMap2').addEventListener('click',openMap);$('closeMap').addEventListener('click',closeMap);
+document.querySelector('.menubar').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+let armNew=0;$('newJob').addEventListener('click',()=>{const b=$('newJob');
+ if(Date.now()-armNew>3000){armNew=Date.now();b.textContent='กดอีกครั้งเพื่อล้างทั้งหมด';setTimeout(()=>{if(Date.now()-armNew>=3000)b.textContent='เริ่มงานใหม่'},3100);return}
+ armNew=0;b.textContent='เริ่มงานใหม่';pbody.innerHTML='';addRow();for(const k of ['cA','cB','aN','aE','aGN','aGE','bN','bE','bGN','bGE','tlN','tlE','brN','brE'])$(k).value='';
+ parcels=[];cur=[];calc1();mapAff();toast('ล้างข้อมูลแล้ว');pbody.querySelector('.pn').focus()});
+
+function setStatus(){const s=$('dstat');
+ if(!rows1.length){s.innerHTML='<span class="warn">ยังไม่มีหมุด</span> — ปิดหน้าต่างแล้วป้อนหมุดในข้อ 1 ก่อน';return}
+ if(!cur.length){s.innerHTML='<b>พร้อมขีดรูปแปลง</b><br>คลิกหมุดจุดแรกเพื่อเริ่ม'+(LOCAL?'<br><span class="note">ตอนนี้แสดงค่า 0 ลอย (ยังไม่มีหมุดอ้างอิง)</span>':'');return}
+ const g=cur.length>=3?pgeom(cur):null;
+ s.innerHTML='<b>กำลังขีด:</b> '+esc(cur.join(' → '))+'<br>'+cur.length+' หมุด'+(g?' · เนื้อที่ถ้าปิดตอนนี้ '+g.A.toFixed(2)+' ตร.ม. ('+rngw(g.A)+')':'')+
+  '<br><span class="note">'+(cur.length>=3?'คลิกหมุด '+esc(cur[0])+' อีกครั้งเพื่อปิดแปลง':'คลิกหมุดถัดไป')+' · คลิกขวา = ย้อนกลับ</span>'}
+function undo(){if(cur.length){cur.pop();setStatus();draw1(false)}else toast('ไม่มีเส้นให้ย้อนกลับ')}
+$('undo1').addEventListener('click',undo);
+$('cancelDraw').addEventListener('click',()=>{cur=[];setStatus();draw1(false)});
+
+/* ---- parcel dialog ---- */
+const nextNo=()=>{const ns=parcels.map(p=>parseInt(p.no,10)).filter(Number.isFinite);return ns.length?Math.max(...ns)+1:1};
+function openDlg(){const g=pgeom(cur);$('dlginfo').textContent='หมุด '+cur.join('-')+' · '+cur.length+' หมุด · เนื้อที่ '+g.A.toFixed(2)+' ตร.ม. ('+rngw(g.A)+' ไร่) · เส้นรอบรูป '+g.per.toFixed(2)+' ม.';
+ $('pno').value='';$('pno').placeholder='เช่น '+nextNo();$('dlgerr').textContent='';$('dlg').hidden=false;setTimeout(()=>$('pno').focus(),0)}
+function closeDlg(){$('dlg').hidden=true}
+$('dlgf').addEventListener('submit',e=>{e.preventDefault();const v=$('pno').value.trim();
+ if(!v){$('dlgerr').textContent='กรอกเลขแปลง';return}
+ if(parcels.some(p=>key(p.no)===key(v))){$('dlgerr').textContent='มีแปลงที่ '+v+' อยู่แล้ว';return}
+ parcels.push({no:v,names:[...cur]});cur=[];closeDlg();renderParcels();setStatus();draw1(false);toast('บันทึกแปลงที่ '+v+' แล้ว')});
+$('dlgcancel').addEventListener('click',()=>{closeDlg();setStatus()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+ if(!$('dlg').hidden){closeDlg();return}
+ if(!$('mapwin').hidden){if(cur.length){cur=[];setStatus();draw1(false)}else closeMap()}});
+
+/* ---- drawing ---- */
+function draw1(full=true){
+ const s=$('svg1'),ov=$('ov1');const W=s.clientWidth,H=s.clientHeight;if($('mapwin').hidden||!W)return;
+ const showL=$('lbl1').checked,cn=LOCAL?[]:[key($('cA').value),key($('cB').value)];
+ const pts=rows1.map(r=>({name:r.name,E:r.E,N:r.N,c:cn.includes(key(r.name))}));
+ if(!pts.length){ov.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" font-size="15" fill="currentColor">ยังไม่มีหมุด</text>';$('bm1').innerHTML='';bmEls.clear();VW={};return}
  let x0=Math.min(...pts.map(p=>p.E)),x1=Math.max(...pts.map(p=>p.E)),y0=Math.min(...pts.map(p=>p.N)),y1=Math.max(...pts.map(p=>p.N));
- const span=Math.max(x1-x0,y1-y0,1),pad=44,k=Math.min((W-2*pad)/span,(H-2*pad)/span);
+ const span=Math.max(x1-x0,y1-y0,1),pad=56,k=Math.min((W-2*pad)/span,(H-2*pad)/span);
  const cx=(x0+x1)/2,cy=(y0+y1)/2,K=k*V.z,X=e=>W/2+V.ox+(e-cx)*K,Y=n=>H/2+V.oy-(n-cy)*K;
- VW={W,H,cx,cy,K};
- const small=W<420&&V.z<1.5;let o='';
+ VW={W,H,cx,cy,K,X,Y,pts};
+ let o='';
  if(MAP.on&&MAP.url&&MAP.aff){const [A,Dd,B,Ee,C,F]=MAP.aff;o+='<image href="'+MAP.url+'" width="'+MAP.w+'" height="'+MAP.h+'" preserveAspectRatio="none" opacity="'+MAP.op+'" transform="matrix('+[K*A,-K*Dd,K*B,-K*Ee,X(C),Y(F)].join(' ')+')"/>'}
- // grid lines
  const raw=W/K/8,p10=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(m=>m*p10).find(v=>v>=raw);
  const e0=cx+(-W/2-V.ox)/K,e1=cx+(W/2-V.ox)/K,n0=cy-(H/2-V.oy)/K,n1=cy+(H/2+V.oy)/K;
  for(let g=Math.ceil(e0/step)*step;g<e1;g+=step)o+='<line x1="'+X(g)+'" x2="'+X(g)+'" y1="0" y2="'+H+'" stroke="currentColor" opacity=".08"/>';
  for(let g=Math.ceil(n0/step)*step;g<n1;g+=step)o+='<line y1="'+Y(g)+'" y2="'+Y(g)+'" x1="0" x2="'+W+'" stroke="currentColor" opacity=".08"/>';
- o+='<line x1="'+X(T1.A.E)+'" y1="'+Y(T1.A.N)+'" x2="'+X(T1.B.E)+'" y2="'+Y(T1.B.N)+'" stroke="#e5482b" stroke-width="2" stroke-dasharray="6 5"/>';
- for(const p of pts){const x=X(p.E),y=Y(p.N);
-  o+=p.c?'<path d="M'+x+' '+(y-9)+'L'+(x+8)+' '+(y+6)+'L'+(x-8)+' '+(y+6)+'Z" fill="#e5482b"/>':'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="currentColor"/>';
-  if(!small||p.c||showL)o+='<text x="'+(x+10)+'" y="'+(y-8)+'" font-size="13" font-weight="500" fill="currentColor">'+esc(p.name)+'</text>';
-  if(showL)o+='<text x="'+(x+10)+'" y="'+(y+7)+'" font-size="11" fill="currentColor">N '+p.N.toFixed(3)+'</text><text x="'+(x+10)+'" y="'+(y+20)+'" font-size="11" fill="currentColor">E '+p.E.toFixed(3)+'</text>'}
- // north arrows: grid N (fixed) and local N rotated
- const ax=W-40,ay=50,L=26;
- o+='<g stroke="currentColor" stroke-width="2" fill="none"><line x1="'+ax+'" y1="'+(ay+L)+'" x2="'+ax+'" y2="'+(ay-L)+'"/></g><text x="'+(ax-4)+'" y="'+(ay-L-6)+'" font-size="12" fill="currentColor">N</text>';
- const lx=ax-Math.sin(T1.theta)*L*-1,ly=ay-Math.cos(T1.theta)*L;
- o+='<line x1="'+ax+'" y1="'+ay+'" x2="'+(ax-Math.sin(T1.theta)*L)+'" y2="'+ly+'" stroke="#e5482b" stroke-width="2.5"/>';
- o+='<text x="12" y="'+(H-12)+'" font-size="12" fill="currentColor" opacity=".7">ตาราง '+(+step.toPrecision(3))+' ม. · ×'+V.z.toFixed(V.z<10?1:0)+'</text>';
- ov.innerHTML=o;drawBM();
+ // parcels
+ const lab=[];
+ for(const p of parcels){const g=pgeom(p.names);if(!g)continue;
+  o+='<polygon points="'+g.c.map(q=>X(q.E).toFixed(1)+','+Y(q.N).toFixed(1)).join(' ')+'" fill="#ffc929" fill-opacity=".28" stroke="#d99a00" stroke-width="2.5" stroke-linejoin="round"/>';
+  let a=0,sx=0,sy=0;for(let i=0;i<g.c.length;i++){const P=g.c[i],Q=g.c[(i+1)%g.c.length],f=P.E*Q.N-Q.E*P.N;a+=f;sx+=(P.E+Q.E)*f;sy+=(P.N+Q.N)*f}
+  const ce=a?sx/(3*a):g.c.reduce((s,q)=>s+q.E,0)/g.c.length,cnn=a?sy/(3*a):g.c.reduce((s,q)=>s+q.N,0)/g.c.length;
+  lab.push('<text x="'+X(ce)+'" y="'+Y(cnn)+'" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">แปลง '+esc(p.no)+'</text><text x="'+X(ce)+'" y="'+(Y(cnn)+16)+'" text-anchor="middle" font-size="11" fill="currentColor">'+rngw(g.A)+' ไร่</text>')}
+ if(!LOCAL)o+='<line x1="'+X(T1.A.E)+'" y1="'+Y(T1.A.N)+'" x2="'+X(T1.B.E)+'" y2="'+Y(T1.B.N)+'" stroke="#e5482b" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"/>';
+ // current drawing
+ const cc=cur.map(n=>ptIdx.get(key(n))).filter(Boolean);
+ if(cc.length){const path=cc.map(q=>X(q.E).toFixed(1)+','+Y(q.N).toFixed(1));
+  if(MS){const h=hover&&ptIdx.get(key(hover));path.push(h?X(h.E).toFixed(1)+','+Y(h.N).toFixed(1):MS[0]+','+MS[1])}
+  o+='<polyline points="'+path.join(' ')+'" fill="none" stroke="#e5482b" stroke-width="3" stroke-linejoin="round"/>';
+  for(let i=1;i<cc.length;i++){const P=cc[i-1],Q=cc[i],L=Math.hypot(Q.E-P.E,Q.N-P.N);if(Math.hypot(X(Q.E)-X(P.E),Y(Q.N)-Y(P.N))>60)lab.push('<text x="'+(X(P.E)+X(Q.E))/2+'" y="'+((Y(P.N)+Y(Q.N))/2-6)+'" text-anchor="middle" font-size="12" fill="#e5482b" font-weight="700">'+L.toFixed(2)+' ม.</text>')}
+  const f=cc[0];if(cc.length>=3)o+='<circle cx="'+X(f.E)+'" cy="'+Y(f.N)+'" r="11" fill="none" stroke="#e5482b" stroke-width="2.5"/>'}
+ // points
+ const small=W<420&&V.z<1.5&&pts.length>20;
+ for(const p of pts){const x=X(p.E),y=Y(p.N),hv=hover&&key(hover)===key(p.name),inC=cur.some(n=>key(n)===key(p.name));
+  if(hv)o+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="#e5482b" fill-opacity=".18"/>';
+  o+=p.c?'<path d="M'+x+' '+(y-9)+'L'+(x+8)+' '+(y+6)+'L'+(x-8)+' '+(y+6)+'Z" fill="#e5482b"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+(inC||hv?6:4.5)+'" fill="'+(inC?'#e5482b':'currentColor')+'"/>';
+  if(!small||p.c||showL||hv)lab.push('<text x="'+(x+10)+'" y="'+(y-8)+'" font-size="13" font-weight="500" fill="currentColor">'+esc(p.name)+'</text>');
+  if(showL)lab.push('<text x="'+(x+10)+'" y="'+(y+7)+'" font-size="11" fill="currentColor">N '+p.N.toFixed(3)+'</text><text x="'+(x+10)+'" y="'+(y+20)+'" font-size="11" fill="currentColor">E '+p.E.toFixed(3)+'</text>')}
+ o+=lab.join('');
+ const ax=W-36,ay=58,L=24;
+ o+='<line x1="'+ax+'" y1="'+(ay+L)+'" x2="'+ax+'" y2="'+(ay-L)+'" stroke="currentColor" stroke-width="2"/><text x="'+(ax-4)+'" y="'+(ay-L-6)+'" font-size="12" fill="currentColor">N</text>';
+ o+='<text x="12" y="'+(H-12)+'" font-size="12" fill="currentColor" opacity=".8">ตาราง '+(+step.toPrecision(3))+' ม. · ×'+V.z.toFixed(V.z<10?1:0)+(LOCAL?' · ค่า 0 ลอย':' · UTM '+CRS.z+'N '+(CRS.dat==='W'?'WGS84':'Indian 1975'))+'</text>';
+ ov.innerHTML=o;if(full)drawBM();
 }
-const ro1=new ResizeObserver(draw1);ro1.observe($('svg1'));
-/* zoom / pan */
-const sv=$('svg1'),ptrs=new Map();let pinch=null;
-function zoomAt(f,mx,my){const {W,H}=VW;const nz=Math.min(2000,Math.max(.01,V.z*f));f=nz/V.z;V.ox=mx-W/2-(mx-W/2-V.ox)*f;V.oy=my-H/2-(my-H/2-V.oy)*f;V.z=nz;draw1()}
+const ro1=new ResizeObserver(()=>draw1());ro1.observe($('svg1'));
+
+/* ---- pointer: pan / zoom / click points ---- */
+const sv=$('svg1'),ptrs=new Map();let pinch=null,down=null;
+function zoomAt(f,mx,my){if(!VW.K)return;const {W,H}=VW;const nz=Math.min(5000,Math.max(.01,V.z*f));f=nz/V.z;V.ox=mx-W/2-(mx-W/2-V.ox)*f;V.oy=my-H/2-(my-H/2-V.oy)*f;V.z=nz;draw1()}
 const loc=e=>{const r=sv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function nearest(p,tol){if(!VW.pts)return null;let best=null,bd=tol;for(const q of VW.pts){const d=Math.hypot(VW.X(q.E)-p[0],VW.Y(q.N)-p[1]);if(d<bd){bd=d;best=q.name}}return best}
+function clickAt(p,tol){const h=nearest(p,tol);if(!h)return;
+ if(cur.length>=3&&key(h)===key(cur[0])){draw1(false);openDlg();return}
+ if(cur.some(n=>key(n)===key(h))){toast('หมุด '+h+' อยู่ในเส้นนี้แล้ว');return}
+ cur.push(h);setStatus();draw1(false)}
 sv.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=loc(e);zoomAt(Math.exp(-e.deltaY*.0015),x,y)},{passive:false});
-sv.addEventListener('dblclick',e=>{const [x,y]=loc(e);zoomAt(2,x,y)});
-sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,loc(e));sv.classList.add('drag');
+sv.addEventListener('dblclick',e=>{const p=loc(e);if(!nearest(p,14))zoomAt(2,p[0],p[1])});
+sv.addEventListener('contextmenu',e=>{e.preventDefault();undo()});
+sv.addEventListener('pointerdown',e=>{if(e.button===2)return;sv.setPointerCapture(e.pointerId);const p=loc(e);ptrs.set(e.pointerId,p);
+ if(ptrs.size===1)down={id:e.pointerId,x:p[0],y:p[1],tol:e.pointerType==='touch'?24:14,moved:0};else down=null;
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
-sv.addEventListener('pointermove',e=>{const p=loc(e);
- if(VW.K){const E=VW.cx+(p[0]-VW.W/2-V.ox)/VW.K,N=VW.cy-(p[1]-VW.H/2-V.oy)/VW.K;let t='N '+N.toFixed(3)+'  E '+E.toFixed(3);try{const g=g2ll(E,N);t+='  ·  '+g[0].toFixed(6)+', '+g[1].toFixed(6)}catch(_){}$('zread1').textContent=t}
- if(!ptrs.has(e.pointerId))return;const q=ptrs.get(e.pointerId);ptrs.set(e.pointerId,p);
- if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch.d>0)zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d}
- else if(ptrs.size===1){V.ox+=p[0]-q[0];V.oy+=p[1]-q[1];draw1()}});
-const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)sv.classList.remove('drag')};
-sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
-sv.addEventListener('pointerleave',()=>{if(!ptrs.size)$('zread1').textContent=''});
+sv.addEventListener('pointermove',e=>{const p=loc(e);MS=p;
+ if(VW.K){const E=VW.cx+(p[0]-VW.W/2-V.ox)/VW.K,N=VW.cy-(p[1]-VW.H/2-V.oy)/VW.K;let t='N '+N.toFixed(3)+'  E '+E.toFixed(3);if(!LOCAL)try{const g=g2ll(E,N);t+='  ·  '+g[0].toFixed(6)+', '+g[1].toFixed(6)}catch(_){}$('zread1').textContent=t}
+ if(ptrs.has(e.pointerId)){const q=ptrs.get(e.pointerId);ptrs.set(e.pointerId,p);
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch.d>0)zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;return}
+  if(down)down.moved=Math.max(down.moved,Math.hypot(p[0]-down.x,p[1]-down.y));
+  if(down&&down.moved<6)return;
+  sv.classList.add('drag');V.ox+=p[0]-q[0];V.oy+=p[1]-q[1];draw1();return}
+ const h=nearest(p,14);sv.style.cursor=h?'pointer':'';
+ if(h!==hover||cur.length){hover=h;draw1(false)}});
+sv.addEventListener('pointerup',e=>{const p=loc(e);if(down&&down.id===e.pointerId&&down.moved<6&&ptrs.size===1&&e.button!==2)clickAt(p,down.tol);
+ ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){sv.classList.remove('drag');down=null}});
+sv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;down=null;sv.classList.remove('drag')});
+sv.addEventListener('pointerleave',()=>{if(!ptrs.size){$('zread1').textContent='';MS=null;if(hover||cur.length){hover=null;draw1(false)}}});
 $('zin1').addEventListener('click',()=>zoomAt(1.6,VW.W/2,VW.H/2));
 $('zout1').addEventListener('click',()=>zoomAt(1/1.6,VW.W/2,VW.H/2));
 $('zfit1').addEventListener('click',()=>{V.z=1;V.ox=0;V.oy=0;draw1()});
-$('zfs1').addEventListener('click',()=>{const f=$('fig1');try{const r=document.fullscreenElement?document.exitFullscreen():(f.requestFullscreen||f.webkitRequestFullscreen).call(f);if(r&&r.catch)r.catch(()=>{})}catch(e){}});
+$('zfs1').addEventListener('click',()=>{const f=$('mapwin');try{const r=document.fullscreenElement?document.exitFullscreen():(f.requestFullscreen||f.webkitRequestFullscreen).call(f);if(r&&r.catch)r.catch(()=>{})}catch(e){}});
 
 /* map overlay */
 function mapAff(){MAP.aff=null;const msg=[];
- if(!MAP.url){$('mapinfo1').textContent='ยังไม่ได้เลือกไฟล์แผนที่';updMapBtn();return}
+ if(!MAP.url){$('mapinfo1').textContent='ยังไม่ได้เลือกไฟล์แผนที่';updMapBtn();draw1();return}
  msg.push('ภาพ '+MAP.w+'×'+MAP.h+' px');
  if(MAP.wf){const [A,Dd,B,Ee,C,F]=MAP.wf;MAP.aff=[A,Dd,B,Ee,C-0.5*A-0.5*B,F-0.5*Dd-0.5*Ee];msg.push('ใช้ค่าจาก world file')}
  else{const g=k=>parseFloat($(k).value),tN=g('tlN'),tE=g('tlE'),bN=g('brN'),bE=g('brE');
@@ -349,7 +569,7 @@ function mapAff(){MAP.aff=null;const msg=[];
   else msg.push('กรอกพิกัดมุมซ้ายบนและขวาล่าง หรือเลือก world file')}
  $('mapinfo1').textContent=msg.join(' · ');updMapBtn();draw1()}
 function updMapBtn(){const b=$('zmap1');b.setAttribute('aria-pressed',MAP.on);b.textContent='แผนที่: '+(MAP.on?'เปิด':'ปิด')}
-$('zmap1').addEventListener('click',()=>{MAP.on=!MAP.on;if(MAP.on&&!MAP.aff&&$('bmsrc1').value==='off')$('mapbox1').open=true;updMapBtn();draw1()});
+$('zmap1').addEventListener('click',()=>{MAP.on=!MAP.on;if(MAP.on&&LOCAL)toast('ต้องกรอกหมุดอ้างอิงก่อน แผนที่จึงจะวางตรงตำแหน่ง');updMapBtn();draw1()});
 $('mapimg1').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;
  const img=fs.find(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif)$/i.test(f.name)),wf=fs.find(f=>/\.(jgw|pgw|tfw|wld|jpw|pngw)$/i.test(f.name));
  if(wf){const v=(await wf.text()).split(/\s+/).filter(Boolean).map(Number);MAP.wf=v.length>=6&&v.slice(0,6).every(Number.isFinite)?v.slice(0,6):null;if(!MAP.wf)$('mapinfo1').textContent='อ่าน world file ไม่ได้'}
@@ -358,13 +578,13 @@ $('mapimg1').addEventListener('change',async e=>{const fs=[...e.target.files];if
   im.onload=()=>{MAP.url=url;MAP.w=im.naturalWidth;MAP.h=im.naturalHeight;MAP.on=true;mapAff()};
   im.onerror=()=>{$('mapinfo1').textContent='เปิดไฟล์ภาพนี้ไม่ได้ (รองรับ JPG/PNG)'};im.src=url}
  else mapAff()});
-for(const k of ['tlN','tlE','brN','brE']){const el=$(k);el.value=store.get('1_'+k,'');el.addEventListener('input',()=>{store.set('1_'+k,el.value);mapAff()})}
+for(const k of ['tlN','tlE','brN','brE'])$(k).addEventListener('input',mapAff);
 $('mapop1').addEventListener('input',e=>{MAP.op=e.target.value/100;draw1()});
 $('mapfit1').addEventListener('click',()=>{if(!MAP.aff||!VW.K)return;const [A,Dd,B,Ee,C,F]=MAP.aff;
  const cs=[[0,0],[MAP.w,0],[0,MAP.h],[MAP.w,MAP.h]].map(([c,r])=>[A*c+B*r+C,Dd*c+Ee*r+F]);
  const xs=cs.map(p=>p[0]),ys=cs.map(p=>p[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;
  const k0=VW.K/V.z,sp=Math.max((Math.max(...xs)-Math.min(...xs))/VW.W,(Math.max(...ys)-Math.min(...ys))/VW.H)*1.05;
- V.z=Math.min(2000,Math.max(.01,1/(sp*k0)));const K=k0*V.z;V.ox=-(mx-VW.cx)*K;V.oy=(my-VW.cy)*K;MAP.on=true;updMapBtn();draw1()});
+ V.z=Math.min(5000,Math.max(.01,1/(sp*k0)));const K=k0*V.z;V.ox=-(mx-VW.cx)*K;V.oy=(my-VW.cy)*K;MAP.on=true;updMapBtn();draw1()});
 
 /* online basemap (Web Mercator tiles reprojected to grid) */
 const BMS={sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',19,'ภาพ © Esri, Maxar, Earthstar Geographics'],
@@ -378,35 +598,87 @@ const t2ll=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))
 const ll2t=(lat,lon,z)=>{const n=2**z,r=lat*D;return[(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
 const bmEls=new Map();let bmErr=false;
 function drawBM(){const g=$('bm1'),src=$('bmsrc1').value,{W,H,cx,cy,K}=VW;
- if(!MAP.on||src==='off'||!K){g.innerHTML='';bmEls.clear();$('attr1').textContent='';return}
+ if(!MAP.on||src==='off'||!K||LOCAL){g.innerHTML='';bmEls.clear();$('attr1').textContent='';return}
  const [url,zmax,attr]=BMS[src];$('attr1').textContent=attr;
  const scr=(x,y)=>[W/2+V.ox+(x-cx)*K,H/2+V.oy-(y-cy)*K];
- const corners=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>g2ll(cx+(x-W/2-V.ox)/K,cy-(y-H/2-V.oy)/K));
+ let corners;try{corners=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>g2ll(cx+(x-W/2-V.ox)/K,cy-(y-H/2-V.oy)/K))}catch(e){return}
+ if(corners.some(c=>!Number.isFinite(c[0])||Math.abs(c[0])>85))return;
  const lat0=corners.reduce((s,c)=>s+c[0],0)/4;
- let z=Math.round(Math.log2(156543.034*Math.cos(lat0*D)*K*1.0));z=Math.max(3,Math.min(zmax,z));
- let tx=corners.map(c=>ll2t(c[0],c[1],z));
- let xa=Math.floor(Math.min(...tx.map(t=>t[0]))),xb=Math.floor(Math.max(...tx.map(t=>t[0]))),ya=Math.floor(Math.min(...tx.map(t=>t[1]))),yb=Math.floor(Math.max(...tx.map(t=>t[1])));
- while((xb-xa+1)*(yb-ya+1)>80&&z>3){z--;tx=corners.map(c=>ll2t(c[0],c[1],z));xa=Math.floor(Math.min(...tx.map(t=>t[0])));xb=Math.floor(Math.max(...tx.map(t=>t[0])));ya=Math.floor(Math.min(...tx.map(t=>t[1])));yb=Math.floor(Math.max(...tx.map(t=>t[1])))}
+ let z=Math.round(Math.log2(156543.034*Math.cos(lat0*D)*K));z=Math.max(3,Math.min(zmax,z));
+ const rng=z=>{const t=corners.map(c=>ll2t(c[0],c[1],z));return[Math.floor(Math.min(...t.map(v=>v[0]))),Math.floor(Math.max(...t.map(v=>v[0]))),Math.floor(Math.min(...t.map(v=>v[1]))),Math.floor(Math.max(...t.map(v=>v[1])))]};
+ let [xa,xb,ya,yb]=rng(z);while((xb-xa+1)*(yb-ya+1)>80&&z>3){z--;[xa,xb,ya,yb]=rng(z)}
  const keep=new Set();
- for(let x=xa;x<=xb;x++)for(let y=ya;y<=yb;y++){const key=src+'/'+z+'/'+x+'/'+y;keep.add(key);
+ for(let x=xa;x<=xb;x++)for(let y=ya;y<=yb;y++){const kk=src+'/'+z+'/'+x+'/'+y;keep.add(kk);
   const P=[[x,y],[x+1,y],[x,y+1]].map(([a,b])=>{const l=t2ll(a,b,z),e=ll2g(l[0],l[1]);return scr(e[0],e[1])});
   const m=[(P[1][0]-P[0][0])/256,(P[1][1]-P[0][1])/256,(P[2][0]-P[0][0])/256,(P[2][1]-P[0][1])/256,P[0][0],P[0][1]].map(v=>v.toFixed(3)).join(' ');
-  let el=bmEls.get(key);
+  let el=bmEls.get(kk);
   if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','image');el.setAttribute('width','257');el.setAttribute('height','257');el.setAttribute('preserveAspectRatio','none');
-   el.addEventListener('error',()=>{if(!bmErr){bmErr=true;$('bminfo1').innerHTML='<span class="warn">โหลดแผนที่ออนไลน์ไม่ได้</span> — ถ้าเปิดบนหน้า claude.ai ให้ใช้ไฟล์ .html ที่ดาวน์โหลดไปเปิดในเบราว์เซอร์ และต้องต่ออินเทอร์เน็ต'}});
-   el.setAttribute('href',url.replace('{z}',z).replace('{x}',x).replace('{y}',y));bmEls.set(key,el);g.appendChild(el)}
+   el.addEventListener('error',()=>{if(!bmErr){bmErr=true;$('bminfo1').innerHTML='<span class="warn">โหลดแผนที่ออนไลน์ไม่ได้</span> — บนหน้า claude.ai โหลดไม่ได้ ให้เปิดจาก GitHub หรือไฟล์ในเครื่อง และต้องต่ออินเทอร์เน็ต'}});
+   el.setAttribute('href',url.replace('{z}',z).replace('{x}',x).replace('{y}',y));bmEls.set(kk,el);g.appendChild(el)}
   el.setAttribute('transform','matrix('+m+')');el.setAttribute('opacity',MAP.op)}
- for(const [k,el] of bmEls)if(!keep.has(k)){el.remove();bmEls.delete(k)}
+ for(const [k2,el] of bmEls)if(!keep.has(k2)){el.remove();bmEls.delete(k2)}
 }
-for(const k of ['bmsrc1']){const el=$(k);const v=store.get('1_'+k,null);if(v)el.value=v;if(el.selectedIndex<0)el.selectedIndex=0;el.addEventListener('change',()=>{store.set('1_'+k,el.value);bmErr=false;draw1()})}
+{const el=$('bmsrc1');const v=store.get('1_bmsrc1',null);if(v)el.value=v;if(el.selectedIndex<0)el.selectedIndex=0;el.addEventListener('change',()=>{store.set('1_bmsrc1',el.value);bmErr=false;draw1()})}
 
 function setCRS(){for(const b of $('zone1').children)b.setAttribute('aria-pressed',+b.dataset.v===CRS.z);for(const b of $('dat1').children)b.setAttribute('aria-pressed',b.dataset.v===CRS.dat)}
 $('zone1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CRS.z=+b.dataset.v;store.set('1_zone',CRS.z);setCRS();bmErr=false;calc1()});
 $('dat1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CRS.dat=b.dataset.v;store.set('1_dat',CRS.dat);setCRS();bmErr=false;calc1()});
-$('lbl1').checked=store.get('1_lbl','0')==='1';$('lbl1').addEventListener('change',e=>{store.set('1_lbl',e.target.checked?'1':'0');draw1()});
+$('lbl1').checked=store.get('1_lbl','0')==='1';$('lbl1').addEventListener('change',e=>{store.set('1_lbl',e.target.checked?'1':'0');draw1(false)});
 setCRS();
-$('copy1').addEventListener('click',()=>copy('Point,N_local,E_local,N_UTM'+CRS.z+',E_UTM'+CRS.z+',Z\n'+rows1.map(r=>[r.name,f3(r.n),f3(r.e),f3(r.N),f3(r.E),r.z==null?'':f3(r.z)].join(',')).join('\n')));
-$('clr1').addEventListener('click',()=>{$('in1').value='';store.set('1_in1','');calc1()});
+$('copy1').addEventListener('click',()=>copy('Point,N_local,E_local,N_UTM'+CRS.z+',E_UTM'+CRS.z+'\n'+rows1.map(r=>[r.name,f3(r.n),f3(r.e),LOCAL?'':f3(r.N),LOCAL?'':f3(r.E)].join(',')).join('\n')));
+addRow();
+
+
+/* ---------- export ---------- */
+let DL=null;try{if(window.claude&&typeof claude.use==='function')claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function saveFile(name,blob){
+ if(DL){try{await DL.save({filename:name,data:blob});toast('บันทึก '+name+' แล้ว')}catch(e){toast(e&&e.code==='rejected_extension'?'หน้านี้ดาวน์โหลดไฟล์ชนิดนี้ไม่ได้ — ใช้แอปบน GitHub':'ยังไม่ได้บันทึกไฟล์')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('ดาวน์โหลด '+name)}
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+function makeZip(files,type){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(d);
+  const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(12,0x21,true);l.setUint32(14,crc,true);l.setUint32(18,d.length,true);l.setUint32(22,d.length,true);l.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(l.buffer),nm,d);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
+ const cl=cd.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type})}
+const xe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())};
+function needUTM(){if(!rows1.length){toast('ยังไม่มีหมุดให้ส่งออก');return false}if(LOCAL){toast('กรอกหมุดอ้างอิงก่อน จึงจะได้ค่าพิกัด UTM');document.getElementById('sec-ctl').scrollIntoView();return false}return true}
+function expTXT(){if(!needUTM())return;const t='﻿'+['หมุด,พิกัด ( N ),พิกัด ( E )',...rows1.map(r=>r.name+','+r.N.toFixed(3)+','+r.E.toFixed(3))].join('\r\n')+'\r\n';
+ saveFile('UTM'+CRS.z+'N_'+stamp()+'.txt',new Blob([t],{type:'text/plain;charset=utf-8'}))}
+function expXLSX(){if(!needUTM())return;
+ const NS='http://schemas.openxmlformats.org/';
+ const cell=(r,c,v,s,num)=>'<c r="'+'ABC'[c]+r+'"'+(s?' s="'+s+'"':'')+(num?'><v>'+v+'</v></c>':' t="inlineStr"><is><t>'+xe(v)+'</t></is></c>');
+ let rows='<row r="1">'+cell(1,0,'หมุด',2)+cell(1,1,'พิกัด ( N )',2)+cell(1,2,'พิกัด ( E )',2)+'</row>';
+ rows1.forEach((p,i)=>{const r=i+2;rows+='<row r="'+r+'">'+cell(r,0,p.name)+cell(r,1,p.N.toFixed(3),1,1)+cell(r,2,p.E.toFixed(3),1,1)+'</row>'});
+ const files=[
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+  {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+NS+'spreadsheetml/2006/main" xmlns:r="'+NS+'officeDocument/2006/relationships"><sheets><sheet name="UTM '+CRS.z+'N" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+  {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+NS+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="'+NS+'spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><name val="Tahoma"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'},
+  {name:'xl/worksheets/sheet1.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="'+NS+'spreadsheetml/2006/main"><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="3" width="18" customWidth="1"/></cols><sheetData>'+rows+'</sheetData></worksheet>'}];
+ saveFile('UTM'+CRS.z+'N_'+stamp()+'.xlsx',makeZip(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))}
+function expKMZ(){if(!needUTM())return;
+ const ll=r=>{const g=g2ll(r.E,r.N);return g[1].toFixed(8)+','+g[0].toFixed(8)+',0'};
+ let k='<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SURVEY TH PLUS+ '+stamp()+'</name>'+
+  '<Style id="pt"><IconStyle><color>ff2b48e5</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>'+
+  '<Style id="pc"><LineStyle><color>ff00c8ff</color><width>2.5</width></LineStyle><PolyStyle><color>5500c8ff</color></PolyStyle></Style>'+
+  '<Folder><name>หมุด</name>'+rows1.map(r=>'<Placemark><name>'+xe(r.name)+'</name><description>N '+r.N.toFixed(3)+' / E '+r.E.toFixed(3)+' (UTM '+CRS.z+'N '+(CRS.dat==='W'?'WGS84':'Indian 1975')+')</description><styleUrl>#pt</styleUrl><Point><coordinates>'+ll(r)+'</coordinates></Point></Placemark>').join('')+'</Folder>';
+ const pcs=parcels.map(p=>({p,g:pgeom(p.names)})).filter(x=>x.g);
+ if(pcs.length)k+='<Folder><name>แปลง</name>'+pcs.map(({p,g})=>'<Placemark><name>แปลงที่ '+xe(p.no)+'</name><description>หมุด '+xe(p.names.join('-'))+' · เนื้อที่ '+g.A.toFixed(2)+' ตร.ม. ('+rngw(g.A)+' ไร่)</description><styleUrl>#pc</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>'+[...g.c,g.c[0]].map(ll).join(' ')+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>').join('')+'</Folder>';
+ k+='</Document></kml>';
+ saveFile('SURVEY_'+stamp()+'.kmz',makeZip([{name:'doc.kml',data:k}],'application/vnd.google-earth.kmz'))}
+const expMenu=$('expMenu'),expBtn=$('expBtn');
+const setExp=o=>{expMenu.hidden=!o;expBtn.setAttribute('aria-expanded',o)};
+expBtn.addEventListener('click',e=>{e.stopPropagation();setExp(expMenu.hidden);if(!expMenu.hidden)expMenu.querySelector('button').focus()});
+expMenu.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;setExp(false);({kmz:expKMZ,txt:expTXT,xlsx:expXLSX})[b.dataset.exp]()});
+document.addEventListener('click',e=>{if(!expMenu.hidden&&!e.target.closest('.dd'))setExp(false)});
+expMenu.addEventListener('keydown',e=>{const it=[...expMenu.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus()}else if(e.key==='Escape'){setExp(false);expBtn.focus()}});
 
 /* ================= APP 2 : Lat/Long ↔ UTM ================= */
 const ELL={W:{a:6378137,f:1/298.257223563},I:{a:6377276.345,f:1/300.8017}};
@@ -470,7 +742,7 @@ function calc2(){
 $('copy2').addEventListener('click',()=>copy('Point,Lat_WGS84,Long_WGS84,Zone,E_WGS84,N_WGS84,Lat_I75,Long_I75,E_I75,N_I75\n'+rows2.map(r=>[r.name,r.lat.toFixed(9),r.lon.toFixed(9),r.uw.zone,f3(r.uw.E),f3(r.uw.N),r.ilat.toFixed(9),r.ilon.toFixed(9),f3(r.ui.E),f3(r.ui.N)].join(',')).join('\n')));
 $('clr2').addEventListener('click',()=>{$('in2').value='';store.set('2_in2','');calc2()});
 
-window.__svy={toUTM,fromUTM,I2W,W2I,ELL,PAR,solve1,apply1,ll2g,g2ll,t2ll};
+window.__svy={makeZip,toUTM,fromUTM,I2W,W2I,ELL,PAR,solve1,apply1,ll2g,g2ll,t2ll};
 calc1();calc2();mapAff();route();
 }
 </script>
